@@ -271,7 +271,7 @@ export default function DentalPricing() {
       </div>
 
       <div className="strip">
-        EVERY PLAN&nbsp;&nbsp;&middot;&nbsp;&nbsp;FIRST MONTH FREE&nbsp;&nbsp;&middot;&nbsp;&nbsp;$199
+        EVERY PLAN&nbsp;&nbsp;&middot;&nbsp;&nbsp;30-DAY MONEY-BACK GUARANTEE&nbsp;&nbsp;&middot;&nbsp;&nbsp;$199
         ONE-TIME SETUP&nbsp;&nbsp;&middot;&nbsp;&nbsp;UNLIMITED USAGE, NO PER-MESSAGE
         CHARGES&nbsp;&nbsp;&middot;&nbsp;&nbsp;LIVE DASHBOARD, EVERY CONVERSATION
         LOGGED&nbsp;&nbsp;&middot;&nbsp;&nbsp;PRICED IN CAD

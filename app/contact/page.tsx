@@ -5,9 +5,9 @@ import { GetStartedSection } from "@/components/subpage-sections"
 import { Divider, Hero } from "@/components/ui/sections"
 
 export const metadata: Metadata = {
-  title: { absolute: "Contact Pacific Edge AI | One Month On Us" },
+  title: { absolute: "Contact Pacific Edge AI | 30-Day Money-Back Guarantee" },
   description:
-    "Put Janice, your AI employee, to work in your business for a full month, on us. Book a free 15-minute discovery call or reach the Pacific Edge AI team directly.",
+    "Put Janice, your AI employee, to work in your business for 30 days, backed by a money-back guarantee. Book a free 15-minute discovery call or reach the Pacific Edge AI team directly.",
   alternates: { canonical: "/contact" },
 }
 
@@ -24,9 +24,9 @@ export default function ContactPage() {
         <Divider />
 
         <GetStartedSection
-          eyebrow="Free Trial"
-          title={<>One Month<br /><span className="a">On Us.</span></>}
-          desc="Run Janice in your business for a full month at no cost. Review the bookings she catches and the hours she saves, then decide whether to continue. Cancel anytime during the trial."
+          eyebrow="30-Day Money-Back Guarantee"
+          title={<>30 Days,<br /><span className="a">No Commitment.</span></>}
+          desc="Run Janice in your business for 30 days. Review the bookings she catches and the hours she saves. If she's not the right fit, get a full refund."
           action={
             <>
               <a href="https://cal.com/pacificedge" target="_blank" rel="noopener" className="btn-mint">Book a Free 15-Min Demo</a>

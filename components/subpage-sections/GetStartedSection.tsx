@@ -5,7 +5,7 @@ import { CtaPanel, type CrossLink } from "@/components/ui/sections"
  * "Get Started" closing CTA panel. `action` is a ReactNode passthrough since
  * pages differ (most pass two buttons, dental passes one). `eyebrow` defaults
  * to "Get Started"; override only where the page's existing copy differs
- * (e.g. "No-Risk Start" on /faq, "Free Trial" on /contact).
+ * (e.g. "30-Day Money-Back Guarantee" on /faq, /how-it-works, and /contact).
  */
 interface GetStartedSectionProps {
   eyebrow?: ReactNode

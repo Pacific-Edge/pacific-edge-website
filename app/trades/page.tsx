@@ -165,6 +165,7 @@ export default function TradesPage() {
         <FaqSection title={<>Tradespeople <span className="a">Ask Us.</span></>} items={FAQ} />
 
         <GetStartedSection
+          eyebrow="30-Day Money-Back Guarantee"
           title={<>Ready To Stop<br /><span className="a">Missing Calls?</span></>}
           desc="Start with a free 15-minute call. We'll walk through which automations would capture the jobs you're missing right now."
           action={

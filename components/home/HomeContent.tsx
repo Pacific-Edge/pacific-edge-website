@@ -499,9 +499,9 @@ export default function HomeContent() {
             />
           </div>
           <div className="r">
-            <div className="sl" style={{ justifyContent: "center" }}>No-Risk Start</div>
-            <h2 className="cta-title">One Month<br /><span className="a" style={{ color: "#fff" }}>On Us.</span></h2>
-            <p className="cta-desc">Put Janice to work in your business for a full month, on us. See the bookings she catches and the hours she saves, then decide. If she is not the right fit, walk away. No strings.</p>
+            <div className="sl" style={{ justifyContent: "center" }}>30-Day Money-Back Guarantee</div>
+            <h2 className="cta-title">30 Days,<br /><span className="a" style={{ color: "#fff" }}>No Commitment.</span></h2>
+            <p className="cta-desc">Put Janice to work in your business for 30 days. See the bookings she catches and the hours she saves, then decide. If she's not the right fit, get a full refund.</p>
             <div className="cta-actions">
               <a href={CAL} target="_blank" rel="noopener" className="btn-mint" style={{ fontSize: 16, padding: "18px 44px" }}>Book a Free 15-Min Demo</a>
               <EmbedLink variant="dark" onClick={open}>Or email hello@pacificedge.ai</EmbedLink>

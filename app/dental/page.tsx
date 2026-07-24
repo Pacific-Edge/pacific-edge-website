@@ -113,59 +113,6 @@ export default function DentalPage() {
 
         <Divider />
 
-        <PricingTiersSection
-          eyebrow="Pricing"
-          title={<>Pricing &amp; <span className="a">Plans.</span></>}
-          lead="Start with the gaps that cost you the most, then add more as your practice needs it. Flat-priced, month-to-month after your term, first month free."
-          tiers={[
-            {
-              badge: "PART-TIME",
-              icon: <CalendarDays size={32} strokeWidth={1.5} />,
-              title: "Covers what you miss",
-              sub: "Janice answers texts and refills cancelled chairs, around the clock.",
-              features: [
-                <>24/7 text replies in your clinic&apos;s voice</>,
-                "Cancellation recovery",
-                <>Appointment reminders &amp; confirmations</>,
-                "Monthly ROI report",
-              ],
-              fromPrice: "$749",
-            },
-            {
-              badge: "FULL-TIME",
-              featured: true,
-              icon: <Zap size={32} strokeWidth={1.5} />,
-              title: "Books your schedule weeks ahead",
-              sub: "Janice books straight into your schedule and keeps it full, weeks out.",
-              features: [
-                "Everything in Part-Time",
-                <>Books &amp; reschedules in your software</>,
-                <>Hygiene recalls &amp; treatment follow-up</>,
-                <>Patient portal, intake forms &amp; payments</>,
-              ],
-              fromPrice: "$1,149",
-            },
-            {
-              badge: "PARTNER",
-              icon: <Rocket size={32} strokeWidth={1.5} />,
-              title: <>Fills chairs &amp; grows the book</>,
-              sub: "Adds marketing campaigns on top of the full front desk, for practices focused on growth.",
-              features: [
-                "Everything in Full-Time",
-                <>Reactivation &amp; referral campaigns</>,
-                <>Benefits-expiry &amp; win-back waves</>,
-                "All add-ons included, plus quarterly strategy",
-              ],
-              fromPrice: "$1,999",
-            },
-          ]}
-          ctaHref="/dental-pricing"
-          ctaLabel={<>See Full Plan Details <span className="arr">→</span></>}
-          note="Full feature-by-feature comparison · Priced in CAD + GST"
-        />
-
-        <Divider />
-
         <AlternatingTextSection
           title={<>Built For A <span className="a">Full Chair.</span></>}
           lead="Janice, your AI employee, turns missed calls, empty chairs, and slipped recalls into booked, confirmed visits, and frees up your front desk's time."
@@ -285,6 +232,59 @@ export default function DentalPage() {
           industry="dental"
           title={<>Your Whole Front Desk, <span className="a">In One View.</span></>}
           lead="New-patient calls answered, no-shows prevented, recalls booked, treatment followed up. Click any tab to explore."
+        />
+
+        <Divider />
+
+        <PricingTiersSection
+          eyebrow="Pricing"
+          title={<>Pricing &amp; <span className="a">Plans.</span></>}
+          lead="Start with the gaps that cost you the most, then add more as your practice needs it. Flat-priced, month-to-month after your term, backed by a 30-day money-back guarantee."
+          tiers={[
+            {
+              badge: "PART-TIME",
+              icon: <CalendarDays size={32} strokeWidth={1.5} />,
+              title: "Covers what you miss",
+              sub: "Janice answers texts and refills cancelled chairs, around the clock.",
+              features: [
+                <>24/7 text replies in your clinic&apos;s voice</>,
+                "Cancellation recovery",
+                <>Appointment reminders &amp; confirmations</>,
+                "Monthly ROI report",
+              ],
+              fromPrice: "$749",
+            },
+            {
+              badge: "FULL-TIME",
+              featured: true,
+              icon: <Zap size={32} strokeWidth={1.5} />,
+              title: "Books your schedule weeks ahead",
+              sub: "Janice books straight into your schedule and keeps it full, weeks out.",
+              features: [
+                "Everything in Part-Time",
+                <>Books &amp; reschedules in your software</>,
+                <>Hygiene recalls &amp; treatment follow-up</>,
+                <>Patient portal, intake forms &amp; payments</>,
+              ],
+              fromPrice: "$1,149",
+            },
+            {
+              badge: "PARTNER",
+              icon: <Rocket size={32} strokeWidth={1.5} />,
+              title: <>Fills chairs &amp; grows the book</>,
+              sub: "Adds marketing campaigns on top of the full front desk, for practices focused on growth.",
+              features: [
+                "Everything in Full-Time",
+                <>Reactivation &amp; referral campaigns</>,
+                <>Benefits-expiry &amp; win-back waves</>,
+                "All add-ons included, plus quarterly strategy",
+              ],
+              fromPrice: "$1,999",
+            },
+          ]}
+          ctaHref="/dental-pricing"
+          ctaLabel={<>See Full Plan Details <span className="arr">→</span></>}
+          note="Full feature-by-feature comparison · Priced in CAD + GST · 30-day money-back guarantee"
         />
 
         <Divider />

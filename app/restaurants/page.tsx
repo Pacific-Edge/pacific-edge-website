@@ -139,6 +139,7 @@ export default function RestaurantsPage() {
         <FaqSection title={<>Restaurant Owners <span className="a">Ask Us.</span></>} items={FAQ} />
 
         <GetStartedSection
+          eyebrow="30-Day Money-Back Guarantee"
           title={<>Ready To Fill <span className="a">More Tables?</span></>}
           desc="Start with a free 15-minute call. We will show you exactly which automations would put the most covers back on your books. No pitch, no obligation."
           action={

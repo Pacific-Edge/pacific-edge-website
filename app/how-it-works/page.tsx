@@ -76,9 +76,9 @@ export default function HowItWorksPage() {
       </Section>
 
       <GetStartedSection
-        eyebrow="No-Risk Start"
-        title={<>One Month<br /><span className="a">On Us.</span></>}
-        desc="Start with a free 15-minute discovery call. If Janice isn't the right fit after your first month, you can walk away with no obligation."
+        eyebrow="30-Day Money-Back Guarantee"
+        title={<>30 Days,<br /><span className="a">No Commitment.</span></>}
+        desc="Start with a free 15-minute discovery call. Run Janice for 30 days, and if she isn't the right fit, get a full refund."
         action={<a href="https://cal.com/pacificedge" target="_blank" rel="noopener" className="btn-mint">Book a Free 15-Min Demo</a>}
       />
       </div>
