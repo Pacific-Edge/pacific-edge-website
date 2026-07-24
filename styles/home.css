@@ -146,7 +146,7 @@ nav.hide{transform:translateY(-100%)}
 /* colour register — white on mint */
 .ts-cb .ts-p{color:color-mix(in oklab,var(--color-bg) 75%,transparent)}
 .ts-cb .ts-inline{color:var(--color-bg)}
-.ts-cb .ts-inline li::after{background:color-mix(in oklab,var(--color-bg) 70%,transparent)}
+.ts-cb .ts-inline li::before{background:color-mix(in oklab,var(--color-bg) 70%,transparent)}
 .ts-cb .ts-proof{color:color-mix(in oklab,var(--color-bg) 75%,transparent)}
 .ts-cb .ts-proof strong{color:var(--color-bg);font-weight:600}
 .ts-cb .ts-proof-dot{background:var(--color-bg);box-shadow:0 0 0 4px color-mix(in oklab,var(--color-bg) 18%,transparent)}
@@ -155,12 +155,11 @@ nav.hide{transform:translateY(-100%)}
 .ts-h{font-size:clamp(23px,2.3vw,30px);font-weight:600;letter-spacing:-.4px;line-height:1.15;margin-bottom:16px;max-width:16ch}
 .ts-p{font-size:15px;line-height:1.72;font-weight:300;margin:0 0 22px;max-width:46ch}
 
-/* inline feature list — "item • item • item" using a styled dot, not the
-   text glyph, as the separator; wraps onto new lines as needed */
-.ts-inline{list-style:none;display:flex;flex-wrap:wrap;align-items:center;padding:0;margin:0 0 22px;font-size:14px;font-weight:500;max-width:46ch}
-.ts-inline li{display:flex;align-items:center}
-.ts-inline li::after{content:"";width:4px;height:4px;border-radius:50%;margin:0 12px;flex-shrink:0}
-.ts-inline li:last-child::after{display:none}
+/* feature list — left-aligned bullet list, one item per line, using a
+   styled dot (not the text glyph) as the marker */
+.ts-inline{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0;margin:0 0 22px;font-size:14px;font-weight:500;max-width:46ch;text-align:left}
+.ts-inline li{display:flex;align-items:center;gap:10px}
+.ts-inline li::before{content:"";width:5px;height:5px;border-radius:50%;flex-shrink:0}
 
 .ts-proof{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:0;margin:0 0 20px;background:none;border:none;font-size:14px;line-height:1.65;font-weight:300;max-width:46ch}
 .ts-proof-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px}
@@ -169,7 +168,7 @@ nav.hide{transform:translateY(-100%)}
 .ts-ai .ts-h{color:color-mix(in oklab,var(--color-bg) 92%,var(--color-accent) 8%)}
 .ts-ai .ts-p{color:color-mix(in oklab,var(--color-accent) 26%,#ffffff)}
 .ts-ai .ts-inline{color:color-mix(in oklab,var(--color-accent) 26%,#ffffff)}
-.ts-ai .ts-inline li::after{background:var(--accent-bright)}
+.ts-ai .ts-inline li::before{background:var(--accent-bright)}
 .ts-ai .ts-proof{color:color-mix(in oklab,var(--color-accent) 22%,#ffffff)}
 .ts-ai .ts-proof strong{color:var(--accent);font-weight:600}
 .ts-ai .ts-proof-dot{background:var(--accent-bright);box-shadow:0 0 0 4px color-mix(in oklab,var(--color-accent) 18%,transparent)}
@@ -183,7 +182,6 @@ nav.hide{transform:translateY(-100%)}
   .ts-copy{align-items:center}
   .ts-p{margin-left:auto;margin-right:auto}
   .ts-phone{justify-self:center;width:clamp(210px,72vw,260px)}
-  .ts-inline{justify-content:center}
   .ts-proof{text-align:left}
   .ts-cb-dash{display:none}
   .ts-card{padding:36px 20px}
