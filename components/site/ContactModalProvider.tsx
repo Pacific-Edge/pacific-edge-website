@@ -57,7 +57,7 @@ export default function ContactModalProvider({
     return () => window.clearTimeout(t)
   }, [isOpen])
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
@@ -67,14 +67,25 @@ export default function ContactModalProvider({
     const business = String(data.get("business") || "")
     const phone = String(data.get("phone") || "")
     const message = String(data.get("message") || "")
-    const subject = `New enquiry from ${name || "the website"}`
-    const body = `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\nPhone: ${phone}\n\n${message}`
-    // Static export has no server runtime, so hand the message off to the
-    // visitor's mail client. Swap for a form endpoint (Cloudflare Pages
-    // Function / Formspree / etc.) when one is available.
-    window.location.href = `mailto:hello@pacificedge.ai?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, business, phone, message, source: "contact-modal" }),
+      })
+      if (!res.ok) throw new Error(`lead endpoint returned ${res.status}`)
+    } catch {
+      // No backend reachable (Cloudflare KV binding not configured yet, or
+      // running under plain `next dev`) — fall back to a mailto: composer so
+      // the message still reaches us.
+      const subject = `New enquiry from ${name || "the website"}`
+      const body = `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\nPhone: ${phone}\n\n${message}`
+      window.location.href = `mailto:hello@pacificedge.ai?subject=${encodeURIComponent(
+        subject,
+      )}&body=${encodeURIComponent(body)}`
+    }
+
     form.reset()
     setSubmitted(true)
   }

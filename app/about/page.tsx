@@ -50,7 +50,7 @@ export default function AboutPage() {
           <div className="founders">
             <div className="founder-card r rd1">
               <div className="founder-photo">
-                <Image src="/leone.png" alt="Leone Jiwani, co-founder of Pacific Edge AI" loading="lazy" width={124} height={124} />
+                <Image src="/leone.jpg" alt="Leone Jiwani, co-founder of Pacific Edge AI" loading="lazy" width={124} height={124} />
               </div>
               <div className="founder-info">
                 <div className="founder-name">Leone Jiwani <span className="founder-role">Co-Founder</span></div>

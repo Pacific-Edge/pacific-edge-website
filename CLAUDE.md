@@ -136,9 +136,17 @@ paragraphs, cut anything that isn't load-bearing.
 
 ## Known follow-ups (not yet done)
 
-- **Contact form** posts nowhere (old site used Netlify Forms, dead on Cloudflare). The modal currently
-  composes a `mailto:hello@pacificedge.ai` and shows a success view. Wire a real endpoint (Cloudflare
-  Pages Function / Formspree) when available — see `components/site/ContactModalProvider.tsx`.
+- **Contact form lead capture** — `components/site/ContactModalProvider.tsx` now POSTs each submission
+  to `/api/lead` (Cloudflare Pages Function at `functions/api/lead.ts`, excluded from `tsconfig.json`)
+  first, falling back to the previous `mailto:hello@pacificedge.ai` composer only if that request fails.
+  **One-time dashboard setup required, ported from `main`:** create a KV namespace (e.g.
+  `pacific-edge-leads`) in Cloudflare, then bind it to the Pages project as `LEADS` (Settings → Bindings).
+  Until that binding exists the endpoint returns 503 and every submission silently falls back to mailto —
+  nothing is lost, but leads aren't captured server-side either. Reading leads: Cloudflare dashboard KV
+  browser, or `wrangler kv key list/get`. The four industry savings calculators
+  (`components/tools/SavingsCalculator.tsx`) deliberately do **not** post to this endpoint — they show
+  results with no email collection, by design; wiring them up would mean adding a new email-gate step,
+  which is a separate decision, not a code gap.
 - **ai-employee**: the standard chat/mock/count animations work; any bespoke inline-JS demos from the old
   page were not ported (that content renders static).
 - Per-industry JSON-LD from the old sub-pages was not ported (home carries the main graph).
