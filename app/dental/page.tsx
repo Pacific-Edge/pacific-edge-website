@@ -13,7 +13,6 @@ import {
   GetStartedSection,
   PracticeTypesSection,
   PricingTiersSection,
-  CapabilitiesChipsSection,
 } from "@/components/subpage-sections"
 import { MockFeedCard } from "@/components/ui/graphics/MockFeedCard"
 import { RecallRing } from "@/components/ui/graphics/RecallRing"
@@ -30,30 +29,9 @@ import {
   Rocket,
   X,
   RotateCcw,
-  CheckCircle2,
-  Armchair,
-  MessageCircle,
-  CreditCard,
-  Sprout,
-  Globe,
 } from "lucide-react"
 
 const CAL = "https://cal.com/pacificedge"
-
-const CAPABILITIES = [
-  { icon: <Armchair size={15} strokeWidth={2} />, label: "Fills cancelled chairs" },
-  { icon: <Phone size={15} strokeWidth={2} />, label: "Missed-call text-back", soon: true },
-  { icon: <MessageCircle size={15} strokeWidth={2} />, label: "24/7 text replies" },
-  { icon: <Stethoscope size={15} strokeWidth={2} />, label: "New-patient capture" },
-  { icon: <RotateCcw size={15} strokeWidth={2} />, label: "Hygiene recalls" },
-  { icon: <CheckCircle2 size={15} strokeWidth={2} />, label: "Reminders & confirms" },
-  { icon: <ClipboardList size={15} strokeWidth={2} />, label: "Treatment follow-up" },
-  { icon: <Star size={15} strokeWidth={2} />, label: "Review engine" },
-  { icon: <CreditCard size={15} strokeWidth={2} />, label: "Payment links", soon: true },
-  { icon: <Sprout size={15} strokeWidth={2} />, label: "Reactivation" },
-  { icon: <Globe size={15} strokeWidth={2} />, label: "Speaks 5 languages" },
-  { icon: <BarChart3 size={15} strokeWidth={2} />, label: "Monthly ROI report" },
-]
 
 const FAQ = [
   { q: "Is patient information kept private?", a: "Privacy comes first. The AI handles scheduling and reminders without exposing sensitive health details, and you stay in control of anything that needs a human. We build to respect Canadian privacy expectations." },
@@ -197,12 +175,6 @@ export default function DentalPage() {
               ),
             },
           ]}
-        />
-
-        <CapabilitiesChipsSection
-          title={<>One Employee. <span className="a">The Whole Front Desk.</span></>}
-          lead="From the first missed call to the follow-up that fills next month's schedule, Janice covers the work that keeps chairs full."
-          capabilities={CAPABILITIES}
         />
 
         <Divider />
