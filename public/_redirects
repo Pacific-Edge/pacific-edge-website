@@ -12,10 +12,14 @@
 /dental-multi-location.html           /dental-multi-location           301
 
 # Ported tools / pricing / auth (were kept-static .html, now React routes)
-/dental-savings-calculator.html       /dental-savings-calculator       301
-/restaurants-savings-calculator.html  /restaurants-savings-calculator  301
-/salons-savings-calculator.html       /salons-savings-calculator       301
-/trades-savings-calculator.html       /trades-savings-calculator       301
+/dental-savings-calculator             /roi-calculator?industry=dental       301
+/dental-savings-calculator.html        /roi-calculator?industry=dental       301
+/restaurants-savings-calculator        /roi-calculator?industry=restaurants  301
+/restaurants-savings-calculator.html   /roi-calculator?industry=restaurants  301
+/salons-savings-calculator             /roi-calculator?industry=salons       301
+/salons-savings-calculator.html        /roi-calculator?industry=salons       301
+/trades-savings-calculator             /roi-calculator?industry=trades       301
+/trades-savings-calculator.html        /roi-calculator?industry=trades       301
 /dental-pricing.html                  /dental-pricing                  301
 /login.html                           /login                           301
 /app.html                             /dashboard                       301

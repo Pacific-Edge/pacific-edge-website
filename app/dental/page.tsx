@@ -85,7 +85,7 @@ export default function DentalPage() {
               href: "/dental-multi-location",
             },
           ]}
-          calculatorHref="/dental-savings-calculator"
+          calculatorHref="/roi-calculator?industry=dental"
           calculatorLabel={<><BarChart3 size={16} strokeWidth={2} /> Estimate What Filling Them Is Worth <span className="arr">→</span></>}
         />
 
