@@ -74,7 +74,7 @@ nav.hide { transform: translateY(-100%); }
 .nav-links-cta-mobile { display: none; }
 
 @media (max-width: 960px) {
-  nav, nav.hide { padding: 0 18px; height: 64px; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; transform: none !important; }
+  nav, nav.hide { padding: 0 18px; height: 64px; background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; transform: none !important; }
   .nav-burger { display: block; order: 3; }
   .nav-actions { order: 2; gap: 0; }
   .nav-login { display: none; }
@@ -88,7 +88,7 @@ nav.hide { transform: translateY(-100%); }
     display: flex;
     position: fixed; top: 64px; left: 0; right: 0;
     flex-direction: column;
-    background: #fff;
+    background: var(--bg);
     padding: 24px 24px 32px;
     gap: 0; margin: 0;
     border-bottom: 1px solid var(--border);
