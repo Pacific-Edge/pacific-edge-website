@@ -69,7 +69,7 @@ section{padding:80px 56px;position:relative}
 
 /* Dashboard embed */
 .idash-wrap{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,0.30),0 0 0 1px rgba(10,10,10,0.06);margin-top:56px;background:#f6f7f8}
-.idash-frame{width:1px;min-width:100%;max-width:100%;border:none;display:block;height:980px;pointer-events:none}
+.idash-frame{width:1px;min-width:100%;max-width:100%;border:none;display:block;height:980px}
 @media(max-width:960px){.idash-frame{height:1700px}}
 @media(max-width:600px){.idash-frame{height:2400px}}
 @media(max-width:760px){.idash-wrap{display:none}}
