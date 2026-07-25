@@ -698,7 +698,7 @@ body{
             <div style="padding:12px;background:rgba(10,10,10,0.02);border:1px solid var(--border);border-radius:var(--radius)">
               <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--gold);font-size:12px">★★★★★</span><span class="cust-time">11:42</span></div>
               <div style="font-size:11px;color:var(--text2);line-height:1.5">"Quick to respond when I missed the first call. Loved it!"</div>
-              <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--accent-ink);letter-spacing:1px">✓ AUTO-REPLIED</div>
+              <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--accent-ink);letter-spacing:1px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:2px"><path d="M20 6 9 17l-5-5"/></svg>AUTO-REPLIED</div>
             </div>
             <div style="padding:12px;background:rgba(199,121,31,0.04);border:1px solid rgba(199,121,31,0.18);border-radius:var(--radius)">
               <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--gold);font-size:12px">★★★★</span><span class="cust-time">09:15</span></div>
@@ -879,6 +879,30 @@ body{
 (function(){
   var tabs = document.querySelectorAll('.dh-tabs button');
   var views = document.querySelectorAll('.view');
+
+  // When embedded in the marketing site, this iframe runs its own Lenis, which
+  // would otherwise swallow the mouse wheel and freeze the parent page's scroll
+  // whenever the cursor is over the dashboard. Forward wheel input to the parent
+  // window so its Lenis keeps scrolling the page, while clicks and hover inside
+  // the dashboard stay fully interactive (tabs, tooltips, etc.).
+  if (window.parent && window.parent !== window) {
+    window.addEventListener('wheel', function(e){
+      var P = window.parent;
+      try {
+        if (P.__lenis) {
+          // Parent uses Lenis smooth scroll: re-dispatch the wheel on the parent
+          // window so Lenis scrolls the page exactly as if the wheel happened there.
+          P.dispatchEvent(new P.WheelEvent('wheel', {
+            deltaX: e.deltaX, deltaY: e.deltaY, deltaZ: e.deltaZ,
+            deltaMode: e.deltaMode, bubbles: false, cancelable: true
+          }));
+        } else {
+          // Reduced-motion / no Lenis: scroll the parent page natively.
+          P.scrollBy(e.deltaX, e.deltaY);
+        }
+      } catch (_) {}
+    }, { passive: true, capture: true });
+  }
 
   // Tell the parent page (if embedded) how tall the dashboard is, so the iframe can auto-size.
   function reportHeight(){
