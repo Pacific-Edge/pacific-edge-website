@@ -1,8 +1,11 @@
 /**
  * Cloudflare Pages Function: POST /api/lead
  *
- * Receives site lead submissions (contact modal, future forms) and stores each
- * one as a row in the LEADS KV namespace. Deployed automatically by Cloudflare
+ * Receives site lead submissions (contact modal, the ROI calculator, future
+ * forms) and stores each one as a row in the LEADS KV namespace. The request
+ * body is schema-agnostic — whatever JSON the caller sends is stored as-is,
+ * tagged with a `source` field (e.g. "contact-modal", "roi-calculator") so
+ * submissions stay distinguishable in KV. Deployed automatically by Cloudflare
  * Pages because it lives in the top-level `functions/` directory (Pages
  * Functions run alongside the static `out/` export; no config needed).
  *
