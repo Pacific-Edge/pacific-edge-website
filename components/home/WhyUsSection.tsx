@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import SoftAurora from "@/components/ui/SoftAurora"
 import StyledContainer from "@/components/ui/StyledContainer"
+import { LiveDot } from "@/components/ui/product/LiveDot"
 import { cn } from "@/lib/utils"
 
 const WHY_US_PILLARS = [
@@ -37,7 +38,7 @@ function ClarityVisual({ reduce }: VisualProps) {
   return (
     <div className="relative flex h-full w-full items-end justify-center" aria-hidden>
       <motion.div
-        className="w-full max-w-[17rem] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-mock)] sm:p-5"
+        className="pe-product w-full max-w-[17rem] rounded-[var(--product-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5"
         initial={reduce ? false : { opacity: 0, y: 24, rotate: -1.5 }}
         whileInView={{ opacity: 1, y: 0, rotate: -1 }}
         viewport={{ once: true }}
@@ -45,15 +46,15 @@ function ClarityVisual({ reduce }: VisualProps) {
       >
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
-            <p className="font-body text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
+            <p className="font-[var(--product-font)] text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
               Plain English
             </p>
-            <p className="mt-1 font-body text-sm font-semibold text-[var(--color-text)]">
+            <p className="mt-1 font-[var(--product-font)] text-sm font-semibold text-[var(--color-text)]">
               What we actually mean
             </p>
           </div>
           <motion.span
-            className="rounded-[var(--radius)] bg-[color-mix(in_oklab,var(--color-accent)_14%,transparent)] px-2 py-1 font-body text-[10px] font-semibold text-[var(--color-accent-ink)]"
+            className="rounded-[var(--product-radius)] bg-[color-mix(in_oklab,var(--color-accent)_14%,transparent)] px-2 py-1 font-[var(--product-font)] text-[10px] font-semibold text-[var(--color-accent-ink)]"
             initial={reduce ? false : { opacity: 0, scale: 0.85 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -74,7 +75,7 @@ function ClarityVisual({ reduce }: VisualProps) {
               transition={{ delay: 0.2 + i * 0.22, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
               <motion.span
-                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[var(--color-accent)] text-[var(--color-on-accent)]"
+                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--product-radius)] bg-[var(--color-accent)] text-[var(--color-on-accent)]"
                 initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
@@ -97,7 +98,7 @@ function ClarityVisual({ reduce }: VisualProps) {
 
               <div className="min-w-0 flex-1 pt-0.5">
                 <motion.p
-                  className="font-body text-[11px] leading-none text-[var(--color-text3)] line-through"
+                  className="font-[var(--product-font)] text-[11px] leading-none text-[var(--color-text3)] line-through"
                   initial={reduce ? false : { opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
@@ -106,7 +107,7 @@ function ClarityVisual({ reduce }: VisualProps) {
                   {item.jargon}
                 </motion.p>
                 <motion.p
-                  className="mt-1 font-body text-[12px] font-medium leading-snug text-[var(--color-text)] sm:text-[13px]"
+                  className="mt-1 font-[var(--product-font)] text-[12px] font-medium leading-snug text-[var(--color-text)] sm:text-[13px]"
                   initial={reduce ? false : { opacity: 0, y: 4 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -133,7 +134,7 @@ function SpeedVisual({ reduce }: VisualProps) {
     <div className="relative flex h-full w-full items-end justify-center gap-4 sm:gap-5" aria-hidden>
       {/* Week board */}
       <motion.div
-        className="relative w-[58%] max-w-[22rem] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-mock)] sm:p-5"
+        className="pe-product relative w-[58%] max-w-[22rem] rounded-[var(--product-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5"
         initial={reduce ? false : { opacity: 0, y: 28, rotate: -2 }}
         whileInView={{ opacity: 1, y: 0, rotate: -1.5 }}
         viewport={{ once: true }}
@@ -141,15 +142,15 @@ function SpeedVisual({ reduce }: VisualProps) {
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
-            <p className="font-body text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
+            <p className="font-[var(--product-font)] text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
               Build week
             </p>
-            <p className="mt-1 font-body text-sm font-semibold text-[var(--color-text)] sm:text-base">
+            <p className="mt-1 font-[var(--product-font)] text-sm font-semibold text-[var(--color-text)] sm:text-base">
               Prototype timeline
             </p>
           </div>
           <motion.span
-            className="rounded-[var(--radius)] bg-[var(--color-accent)] px-2.5 py-1 font-body text-[10px] font-semibold text-[var(--color-on-accent)]"
+            className="rounded-[var(--product-radius)] bg-[var(--color-accent)] px-2.5 py-1 font-[var(--product-font)] text-[10px] font-semibold text-[var(--color-on-accent)]"
             initial={reduce ? false : { scale: 0.8, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
@@ -165,10 +166,10 @@ function SpeedVisual({ reduce }: VisualProps) {
             const active = i === doneThrough
             return (
               <div key={day} className="flex flex-col items-center gap-2">
-                <span className="font-body text-[9px] text-[var(--color-text3)] sm:text-[10px]">{day}</span>
+                <span className="font-[var(--product-font)] text-[9px] text-[var(--color-text3)] sm:text-[10px]">{day}</span>
                 <motion.div
                   className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded sm:h-9 sm:w-9",
+                    "flex h-8 w-8 items-center justify-center rounded-[var(--product-radius)] sm:h-9 sm:w-9",
                     done ? "bg-[var(--color-accent)] text-[var(--color-on-accent)]" : "bg-[var(--color-text)]/6 text-[var(--color-text3)]",
                     active && "ring-2 ring-[var(--color-accent)]/50 ring-offset-2 ring-offset-[var(--color-bg)]",
                   )}
@@ -202,9 +203,9 @@ function SpeedVisual({ reduce }: VisualProps) {
 
         <div className="mt-5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-body text-[11px] text-[var(--color-text2)]">Build progress</span>
+            <span className="font-[var(--product-font)] text-[11px] text-[var(--color-text2)]">Build progress</span>
             <motion.span
-              className="font-display text-sm font-bold text-[var(--color-accent-ink)]"
+              className="font-[var(--product-font)] text-sm font-semibold text-[var(--color-accent-ink)]"
               initial={reduce ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -213,9 +214,9 @@ function SpeedVisual({ reduce }: VisualProps) {
               94%
             </motion.span>
           </div>
-          <div className="h-2 overflow-hidden rounded-[var(--radius)] bg-[var(--color-text)]/8">
+          <div className="h-2 overflow-hidden rounded-[var(--product-radius)] bg-[var(--color-text)]/8">
             <motion.div
-              className="h-full rounded-[var(--radius)] bg-[var(--color-accent)]"
+              className="h-full rounded-[var(--product-radius)] bg-[var(--color-accent)]"
               initial={reduce ? false : { width: "0%" }}
               whileInView={{ width: "94%" }}
               viewport={{ once: true }}
@@ -228,18 +229,18 @@ function SpeedVisual({ reduce }: VisualProps) {
       {/* Floating metric stack */}
       <div className="relative mb-2 flex w-[38%] max-w-[13rem] flex-col gap-3">
         <motion.div
-          className="rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5 shadow-[var(--shadow-mock)] sm:p-4"
+          className="pe-product rounded-[var(--product-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5 sm:p-4"
           initial={reduce ? false : { opacity: 0, x: 24, y: 16 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.35, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-body text-[10px] uppercase tracking-[0.12em] text-[var(--color-text3)]">
+          <p className="font-[var(--product-font)] text-[10px] uppercase tracking-[0.12em] text-[var(--color-text3)]">
             Days to live
           </p>
           <div className="mt-1 flex items-end gap-1">
             <motion.span
-              className="font-display text-3xl font-bold leading-none text-[var(--color-text)] sm:text-4xl"
+              className="font-[var(--product-font)] text-3xl font-semibold leading-none text-[var(--color-text)] sm:text-4xl"
               initial={reduce ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -247,14 +248,14 @@ function SpeedVisual({ reduce }: VisualProps) {
             >
               7
             </motion.span>
-            <span className="mb-1 font-body text-xs text-[var(--color-text3)]">days</span>
+            <span className="mb-1 font-[var(--product-font)] text-xs text-[var(--color-text3)]">days</span>
           </div>
           <div className="mt-3 flex h-12 items-end gap-1">
             {bars.map((h, i) => (
               <motion.div
                 key={h}
                 className={cn(
-                  "flex-1 rounded",
+                  "flex-1 rounded-[var(--product-radius)]",
                   i === bars.length - 1 ? "bg-[var(--color-accent)]" : "bg-[var(--color-accent)]/25",
                 )}
                 initial={reduce ? false : { height: 4 }}
@@ -267,30 +268,22 @@ function SpeedVisual({ reduce }: VisualProps) {
         </motion.div>
 
         <motion.div
-          className="rounded-[var(--radius)] border border-[var(--color-accent)]/20 bg-[var(--color-text)] p-3.5 text-[var(--color-bg)] shadow-[var(--shadow-mock)] sm:p-4"
+          className="pe-product rounded-[var(--product-radius)] border border-[var(--color-accent)]/20 bg-[var(--color-text)] p-3.5 text-[var(--color-bg)] sm:p-4"
           initial={reduce ? false : { opacity: 0, x: 28, y: 20 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.55, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex items-center gap-2">
-            {!reduce ? (
-              <motion.span
-                className="h-2 w-2 rounded-full bg-[var(--color-accent)]"
-                animate={{ opacity: [1, 0.35, 1] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              />
-            ) : (
-              <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-            )}
-            <span className="font-body text-[10px] uppercase tracking-[0.12em] text-[var(--color-bg)]/55">
+            <LiveDot reduce={reduce} className="!bg-[var(--color-accent)]" />
+            <span className="font-[var(--product-font)] text-[10px] uppercase tracking-[0.12em] text-[var(--color-bg)]/55">
               Status
             </span>
           </div>
-          <p className="mt-2 font-body text-sm font-semibold leading-snug sm:text-base">
+          <p className="mt-2 font-[var(--product-font)] text-sm font-semibold leading-snug sm:text-base">
             Working prototype
           </p>
-          <p className="mt-1 font-body text-[11px] text-[var(--color-bg)]/50">Ready for walkthrough</p>
+          <p className="mt-1 font-[var(--product-font)] text-[11px] text-[var(--color-bg)]/50">Ready for walkthrough</p>
         </motion.div>
       </div>
     </div>
@@ -318,7 +311,7 @@ function DeliverVisual({ reduce }: VisualProps) {
     <div className="relative flex h-full w-full items-end justify-center gap-4 sm:gap-5" aria-hidden>
       {/* Engagement roadmap */}
       <motion.div
-        className="relative w-[58%] max-w-[24rem] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-mock)] sm:p-5"
+        className="pe-product relative w-[58%] max-w-[24rem] rounded-[var(--product-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5"
         initial={reduce ? false : { opacity: 0, y: 28, rotate: 1.5 }}
         whileInView={{ opacity: 1, y: 0, rotate: 1 }}
         viewport={{ once: true }}
@@ -326,22 +319,22 @@ function DeliverVisual({ reduce }: VisualProps) {
       >
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <p className="font-body text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
+            <p className="font-[var(--product-font)] text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text3)]">
               Engagement
             </p>
-            <p className="mt-1 font-body text-sm font-semibold text-[var(--color-text)] sm:text-base">
+            <p className="mt-1 font-[var(--product-font)] text-sm font-semibold text-[var(--color-text)] sm:text-base">
               Six-month roadmap
             </p>
           </div>
           <motion.div
-            className="rounded bg-[color-mix(in_oklab,var(--color-accent)_16%,transparent)] px-2.5 py-1.5 text-right"
+            className="rounded-[var(--product-radius)] bg-[color-mix(in_oklab,var(--color-accent)_16%,transparent)] px-2.5 py-1.5 text-right"
             initial={reduce ? false : { opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.7, duration: 0.4 }}
           >
-            <p className="font-display text-lg font-bold leading-none text-[var(--color-accent-ink)]">6</p>
-            <p className="mt-0.5 font-body text-[9px] text-[var(--color-accent-ink)]/70">months</p>
+            <p className="font-[var(--product-font)] text-lg font-semibold leading-none text-[var(--color-accent-ink)]">6</p>
+            <p className="mt-0.5 font-[var(--product-font)] text-[9px] text-[var(--color-accent-ink)]/70">months</p>
           </motion.div>
         </div>
 
@@ -366,6 +359,7 @@ function DeliverVisual({ reduce }: VisualProps) {
                       done
                         ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-on-accent)]"
                         : "border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text3)]",
+                      active && "ring-2 ring-[var(--color-accent)]/50 ring-offset-2 ring-offset-[var(--color-bg)]",
                     )}
                     initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
@@ -383,15 +377,8 @@ function DeliverVisual({ reduce }: VisualProps) {
                         />
                       </svg>
                     ) : (
-                      <span className="font-body text-[9px] font-semibold">{i + 1}</span>
+                      <span className="font-[var(--product-font)] text-[9px] font-semibold">{i + 1}</span>
                     )}
-                    {active && !reduce ? (
-                      <motion.span
-                        className="absolute inset-0 rounded-full border-2 border-[var(--color-accent)]/50"
-                        animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
-                        transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
-                      />
-                    ) : null}
                   </motion.div>
                   <motion.div
                     className="text-center"
@@ -400,10 +387,10 @@ function DeliverVisual({ reduce }: VisualProps) {
                     viewport={{ once: true }}
                     transition={{ delay: 0.45 + i * 0.08, duration: 0.35 }}
                   >
-                    <p className="font-body text-[9px] font-medium text-[var(--color-text2)] sm:text-[10px]">
+                    <p className="font-[var(--product-font)] text-[9px] font-medium text-[var(--color-text2)] sm:text-[10px]">
                       {phase.label}
                     </p>
-                    <p className="font-body text-[8px] text-[var(--color-text3)]">{phase.month}</p>
+                    <p className="font-[var(--product-font)] text-[8px] text-[var(--color-text3)]">{phase.month}</p>
                   </motion.div>
                 </div>
               )
@@ -412,14 +399,14 @@ function DeliverVisual({ reduce }: VisualProps) {
         </div>
 
         <motion.div
-          className="mt-5 flex items-center gap-2 rounded bg-[var(--color-text)]/[0.04] px-3 py-2.5"
+          className="mt-5 flex items-center gap-2 rounded-[var(--product-radius)] bg-[var(--color-text)]/[0.04] px-3 py-2.5"
           initial={reduce ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 0.4 }}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-          <p className="font-body text-[11px] text-[var(--color-text2)]">
+          <LiveDot reduce={reduce} className="!bg-[var(--color-accent)]" />
+          <p className="font-[var(--product-font)] text-[11px] text-[var(--color-text2)]">
             Currently in <span className="font-medium text-[var(--color-text)]">Tune</span> · Month 3
           </p>
         </motion.div>
@@ -427,16 +414,16 @@ function DeliverVisual({ reduce }: VisualProps) {
 
       {/* Transparent pricing card */}
       <motion.div
-        className="mb-3 w-[38%] max-w-[14rem] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-mock)] sm:p-5"
+        className="pe-product mb-3 w-[38%] max-w-[14rem] rounded-[var(--product-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5"
         initial={reduce ? false : { opacity: 0, x: 24, y: 18, rotate: 3 }}
         whileInView={{ opacity: 1, x: 0, y: 0, rotate: 2 }}
         viewport={{ once: true }}
         transition={{ delay: 0.4, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p className="font-body text-[10px] uppercase tracking-[0.12em] text-[var(--color-text3)]">
+        <p className="font-[var(--product-font)] text-[10px] uppercase tracking-[0.12em] text-[var(--color-text3)]">
           Pricing
         </p>
-        <p className="mt-1 font-body text-sm font-semibold text-[var(--color-text)] sm:text-base">
+        <p className="mt-1 font-[var(--product-font)] text-sm font-semibold text-[var(--color-text)] sm:text-base">
           Clear from day one
         </p>
 
@@ -450,20 +437,20 @@ function DeliverVisual({ reduce }: VisualProps) {
               viewport={{ once: true }}
               transition={{ delay: 0.55 + i * 0.1, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="font-body text-[11px] text-[var(--color-text3)]">{item.label}</span>
-              <span className="font-body text-[11px] font-semibold text-[var(--color-text)]">{item.value}</span>
+              <span className="font-[var(--product-font)] text-[11px] text-[var(--color-text3)]">{item.label}</span>
+              <span className="font-[var(--product-font)] text-[11px] font-semibold text-[var(--color-text)]">{item.value}</span>
             </motion.div>
           ))}
         </div>
 
         <motion.div
-          className="mt-3 overflow-hidden rounded bg-[var(--color-accent)] px-3 py-2.5 text-center"
+          className="mt-3 overflow-hidden rounded-[var(--product-radius)] bg-[var(--color-accent)] px-3 py-2.5 text-center"
           initial={reduce ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.95, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-body text-[11px] font-semibold text-[var(--color-on-accent)]">No hidden fees</p>
+          <p className="font-[var(--product-font)] text-[11px] font-semibold text-[var(--color-on-accent)]">No hidden fees</p>
         </motion.div>
       </motion.div>
     </div>

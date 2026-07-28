@@ -10,6 +10,11 @@
 > findings / Part 2 proposed spec" format). That document did its job — most of what it flagged is
 > now fixed, per its own changelog — and its history is preserved in git (`git log -- DESIGN-SYSTEM.md`).
 > This version is the forward-facing reference the rest of the site gets built against.
+>
+> **This doc governs marketing-site chrome only.** Anything meant to *represent the actual product*
+> (dashboard/feed/chat mockups, per-industry signature visuals, and the eventual real `/dashboard`
+> app) follows `design/PRODUCT-DESIGN-SYSTEM.md` instead — a deliberately different, Fluent/Windows-familiar
+> visual language, scoped under `.pe-product`. See that doc's §0 for exactly where the line is.
 
 ---
 

@@ -9,6 +9,7 @@ import { NAV_CATEGORIES } from "@/lib/nav"
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openCat, setOpenCat] = useState<string | null>(null)
   const [hidden, setHidden] = useState(false)
   const pathname = usePathname()
 
@@ -16,6 +17,11 @@ export default function Nav() {
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
+
+  // Collapse any expanded category when the drawer closes
+  useEffect(() => {
+    if (!menuOpen) setOpenCat(null)
+  }, [menuOpen])
 
   // Hide-on-scroll
   useEffect(() => {
@@ -50,16 +56,6 @@ export default function Nav() {
     <nav id="siteNav" className={hidden ? "hide" : ""}>
       <Logo href="/" />
       <ul className={`nav-links ${menuOpen ? "open" : ""}`} id="navLinks" data-lenis-prevent>
-        <li className="nav-links-cta-mobile nav-links-cta-mobile-demo">
-          <a
-            href="https://cal.com/pacificedge"
-            target="_blank"
-            rel="noopener"
-            className="btn-mint nav-nolift"
-          >
-            Book a Demo
-          </a>
-        </li>
         {NAV_CATEGORIES.map((cat) => (
           <li className="nav-dd" key={cat.key}>
             <Link href={cat.items[0].href} className="nav-dd-trigger">
@@ -97,11 +93,6 @@ export default function Nav() {
             </div>
           </li>
         ))}
-        <li className="nav-links-cta-mobile">
-          <a href="/login" className="btn-mint nav-nolift" style={{ marginTop: 16 }}>
-            Client Login
-          </a>
-        </li>
       </ul>
       <div className="nav-actions">
         <a href="/login" className="nav-login">Client Login</a>
@@ -132,13 +123,78 @@ export default function Nav() {
         className={`nav-burger ${menuOpen ? "open" : ""}`}
         aria-label="Toggle menu"
         aria-expanded={menuOpen}
-        aria-controls="navLinks"
+        aria-controls="navMobile"
         onClick={() => setMenuOpen((v) => !v)}
       >
         <span />
         <span />
         <span />
       </button>
+
+      {/* Mobile drawer — fresh accordion, shown ≤960px only (CSS-gated). */}
+      <div className={`nav-mobile ${menuOpen ? "open" : ""}`} id="navMobile">
+        <div className="nav-mobile-scroll" data-lenis-prevent>
+          {NAV_CATEGORIES.map((cat) => {
+            const isOpen = openCat === cat.key
+            return (
+              <div className={`nav-m-cat ${isOpen ? "open" : ""}`} key={cat.key}>
+                <button
+                  type="button"
+                  className="nav-m-cat-head"
+                  aria-expanded={isOpen}
+                  aria-controls={`nav-m-panel-${cat.key}`}
+                  onClick={() => setOpenCat((k) => (k === cat.key ? null : cat.key))}
+                >
+                  {cat.label}
+                  <svg
+                    className="nav-m-chev"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <div className="nav-m-panel" id={`nav-m-panel-${cat.key}`} role="region">
+                  <div className="nav-m-panel-inner">
+                    {cat.items.map((i) => (
+                      <Link
+                        key={i.href + i.name}
+                        href={i.href}
+                        className={`nav-m-item ${i.comingSoon ? "is-soon" : ""}`}
+                        aria-disabled={i.comingSoon || undefined}
+                      >
+                        <span className="nav-m-item-name">{i.name}</span>
+                        <span className="nav-m-item-desc">{i.desc}</span>
+                      </Link>
+                    ))}
+                    <Link href={cat.footHref} className="nav-m-viewall">
+                      {cat.footText}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <div className="nav-mobile-cta">
+          <a
+            href="https://cal.com/pacificedge"
+            target="_blank"
+            rel="noopener"
+            className="btn-mint nav-nolift nav-m-book"
+          >
+            Book a Demo
+          </a>
+          <a href="/login" className="nav-m-login">
+            Client Login
+          </a>
+        </div>
+      </div>
     </nav>
   )
 }

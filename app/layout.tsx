@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Bebas_Neue, Outfit, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import "@/styles/legacy.css"
@@ -34,6 +34,16 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   display: "swap",
 })
+
+// viewport-fit=cover lets the page extend into the notch/safe areas so the fixed
+// nav can paint solid white all the way up (no page content peeking above it on
+// notched iPhones). themeColor keeps the iOS status-bar region white to match.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pacificedge.ai"),
@@ -98,11 +108,12 @@ export default function RootLayout({
             </ContactModalProvider>
           </ToastProvider>
         </LenisProvider>
-        {/* No-JS fallback: reveal-on-scroll content stays visible */}
+        {/* No-JS fallback: reveal-on-scroll content (incl. the JS-toggled hero
+            entrance) stays visible when JavaScript is disabled. */}
         <noscript
           dangerouslySetInnerHTML={{
             __html:
-              "<style>.reveal{opacity:1 !important;transform:none !important}</style>",
+              "<style>.reveal{opacity:1 !important;transform:none !important}.pe-home .hero>*{opacity:1 !important;transform:none !important}</style>",
           }}
         />
       </body>
