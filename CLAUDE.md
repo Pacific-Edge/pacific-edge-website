@@ -58,6 +58,11 @@ but read `DESIGN-SYSTEM.md` first. In brief: white canvas / near-black ink / one
 `--radius: 4px`, Bebas Neue (display) + Outfit (body) + JetBrains Mono (labels). The cream/mint/
 terracotta multi-radius scheme described in older docs is **retired** — ignore any mention of it.
 
+**`design/PRODUCT-DESIGN-SYSTEM.md` is a separate, sibling doc** for anything meant to *represent the actual
+product* — dashboard/feed/chat mockups, per-industry signature visuals, and the eventual real
+`/dashboard` rebuild. Deliberately different visual language (Fluent/Windows-familiar, Segoe UI,
+2px radius, gold accent), scoped under `.pe-product`. `DESIGN-SYSTEM.md` still governs everything else.
+
 ### Stylesheets
 
 - `app/globals.css` — tokens, reset, base, noise/glow.

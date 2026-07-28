@@ -25,7 +25,7 @@ interface MockFeedCardProps {
 
 export function MockFeedCard({ headTitle, rows, live, typingLabel, typingDelay = 1300 }: MockFeedCardProps) {
   return (
-    <div className="mock" {...(live ? { "data-live": "" } : {})}>
+    <div className="mock pe-product" {...(live ? { "data-live": "" } : {})}>
       <div className="mock-head"><span className="mock-dot" /><span className="mock-title">{headTitle}</span></div>
       {typingLabel != null && (
         <div className="mock-typing" data-typing={typingDelay}>{typingLabel}<i /><i /><i /></div>

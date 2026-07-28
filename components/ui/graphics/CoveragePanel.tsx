@@ -32,7 +32,7 @@ export function CoveragePanel({ liveLabel, countTo, countUnit, toastIcon, toastT
           <b style={{ display: "block", fontSize: 13 }}>{toastTitle}</b>
           <span style={{ fontSize: 11, color: "var(--text3)" }}>{toastSub}</span>
         </div>
-        <span className="mock-pill ok" style={{ marginLeft: "auto", alignSelf: "center" }}>{toastValue}</span>
+        <span className="mock-pill gold" style={{ marginLeft: "auto", alignSelf: "center" }}>{toastValue}</span>
       </div>
     </div>
   )

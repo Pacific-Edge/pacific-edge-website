@@ -29,7 +29,7 @@ const RING_CIRCUMFERENCE = 214
 export function RecallRing({ liveLabel, done, total, caption, rows }: RecallRingProps) {
   const offset = RING_CIRCUMFERENCE - RING_CIRCUMFERENCE * (done / total)
   return (
-    <div className="sig-panel sig-visual reveal">
+    <div className="sig-panel sig-visual reveal pe-product">
       <div className="sig-head"><span className="sig-live"><i />{liveLabel}</span></div>
       <div className="rec-top">
         <div className="rec-ring">

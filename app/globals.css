@@ -56,6 +56,42 @@
   --space-section-y:    88px;     /* section vertical rhythm */
   --space-section-x:    56px;     /* section horizontal padding */
   --space-section-y-sm: 72px;     /* section vertical rhythm, step-down under 680px */
+
+  /* ── Product design tokens (Janice UI) ──────────────────────────────────
+        Scoped to the .pe-product tree only — every "this represents the
+        actual product" mockup/graphic on the marketing site, and the spec
+        for the future real /dashboard rebuild. See design/PRODUCT-DESIGN-SYSTEM.md.
+        These do NOT loosen the four-color/one-radius rule above for the
+        rest of the site — they are a documented, scoped exception, the same
+        pattern already used for --font-system (iOS chat demo). ── */
+
+  /* Mint interaction steps (Fluent "darkens on hover, darker on press"),
+     derived from the same --color-accent — no new mint hex. */
+  --product-mint-hover:   color-mix(in oklab, var(--color-accent) 88%, black);
+  --product-mint-pressed: color-mix(in oklab, var(--color-accent) 74%, black);
+
+  /* Gold — the "money/success" accent, product-only for now (not the
+     marketing site). Two-tier: a vivid decorative gold (icons, borders,
+     shine — never behind text) and a muted AA-safe pair for badge/text use. */
+  --product-gold-bright: #f2b705; /* decorative only — fails text contrast by design */
+  --product-gold:        #c79a3b; /* badge/chip fill, dark text only */
+  --product-gold-ink:    #8a6410; /* gold-as-text on white, ~5.4:1 AA */
+  --product-gold-tint:   #fbf3e0; /* light bg for gold badges */
+
+  /* Radius — sharp/square, 0px everywhere. The original creative-direction
+     doc argued for 2px ("straight but not sharp"), but a live look at
+     OpsDashVisual on the actual site called for full 0px — rigid, Windows-
+     enterprise flat, not the softened middle ground (2026-07-28 override).
+     A second, named, documented exception to the sitewide single --radius
+     (4px), per DESIGN-SYSTEM.md §3.4's own escape hatch. */
+  --product-radius:    0px;
+  --product-radius-lg: 0px;
+
+  /* Windows-first system font stack — deliberately distinct from
+     --font-system (which is Apple-first, for the iOS chat demo). Renders as
+     Segoe UI on Windows (the "feels native" goal); degrades gracefully
+     elsewhere. */
+  --product-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Bare-name aliases so verbatim-ported CSS (var(--accent), var(--grad), …)

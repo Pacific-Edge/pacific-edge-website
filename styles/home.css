@@ -81,14 +81,38 @@ nav.hide{transform:translateY(-100%)}
 .hero-label{font-family:var(--body);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:40px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);animation:up .8s ease forwards 1.4s}
 .hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
 
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;opacity:0;transform:translateY(30px);animation:up 1s ease forwards 1.6s}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
 .hero h1 .accent-line{color:var(--accent-ink)}
-.hero-rule{width:80px;height:2px;background:var(--accent);border-radius:var(--radius);margin:20px auto 24px;opacity:0;animation:up .8s ease forwards 1.9s}
-.hero-sub{font-size:clamp(14px,1.8vw,18px);color:var(--text2);max-width:560px;line-height:1.7;font-weight:300;margin-bottom:28px;opacity:0;transform:translateY(20px);animation:up 1s ease forwards 2s}
-.hero-pain{font-family:var(--body);font-size:clamp(14px,1.5vw,16px);color:var(--accent-ink);font-weight:600;margin-bottom:18px;opacity:0;transform:translateY(20px);animation:up 1s ease forwards 2.1s}
-.hero-trust{margin-top:30px;font-family:var(--body);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);opacity:0;animation:up 1s ease forwards 2.6s}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(20px);animation:up 1s ease forwards 2.2s;width:100%;max-width:500px}
-.hero-stats{display:flex;gap:60px;justify-content:center;margin-top:64px;opacity:0;animation:up 1s ease forwards 2.4s}
+.hero-rule{width:80px;height:2px;background:var(--accent);border-radius:var(--radius);margin:20px auto 24px}
+.hero-sub{font-size:clamp(14px,1.8vw,18px);color:var(--text2);max-width:560px;line-height:1.7;font-weight:300;margin-bottom:28px}
+.hero-pain{font-family:var(--body);font-size:clamp(14px,1.5vw,16px);color:var(--accent-ink);font-weight:600;margin-bottom:18px}
+.hero-trust{margin-top:30px;font-family:var(--body);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:500px}
+.hero-stats{display:flex;gap:60px;justify-content:center;margin-top:64px}
+
+/* Hero entrance — JS-toggled CSS *transition* (HomeContent adds `.in` on mount),
+   NOT a fire-and-forget @keyframes animation. iOS Safari suspends the latter under
+   Low Power Mode / load throttling, which would strand the whole hero at opacity:0
+   (the reported "blank hero on the actual phone"). A transition applies its target
+   value on class-add regardless of whether the browser animates it, so the hero can
+   never be left invisible. Staggered in visual-hierarchy order (title first). */
+.hero>h1,.hero>.hero-rule,.hero>.hero-sub,.hero>.hero-actions,.hero>.hero-stats{
+  opacity:0;transform:translateY(18px);
+  transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1);
+}
+.hero.in>h1,.hero.in>.hero-rule,.hero.in>.hero-sub,.hero.in>.hero-actions,.hero.in>.hero-stats{
+  opacity:1;transform:none;
+}
+.hero.in>h1{transition-delay:.05s}
+.hero.in>.hero-rule{transition-delay:.20s}
+.hero.in>.hero-sub{transition-delay:.32s}
+.hero.in>.hero-actions{transition-delay:.46s}
+.hero.in>.hero-stats{transition-delay:.60s}
+@media(prefers-reduced-motion:reduce){
+  .hero>h1,.hero>.hero-rule,.hero>.hero-sub,.hero>.hero-actions,.hero>.hero-stats{
+    opacity:1;transform:none;transition:none;
+  }
+}
 .hero-stat{display:flex;flex-direction:column;align-items:center}
 .hero-stat-val{font-family:var(--display);font-size:clamp(36px,5vw,56px);color:var(--accent-ink);line-height:1;letter-spacing:1px}
 .hero-stat-lbl{font-size:11px;color:var(--text3);margin-top:4px;letter-spacing:.5px}
@@ -236,38 +260,28 @@ section{padding:88px 56px;position:relative}
 .step:hover .step-circle{background:var(--accent);color:var(--on-accent);box-shadow:0 0 30px color-mix(in oklab,var(--color-accent) 35%,transparent)}
 /* Reusable compact subsection title — process steps, trust pillars, and any other
    small "item in a list" heading share this one style instead of each redeclaring it. */
-.title-step{font-size:22px;font-weight:600;margin-bottom:10px;letter-spacing:-.3px}
-.step-body p{color:var(--text2);font-size:15px;line-height:1.7;max-width:480px;font-weight:300}
-.process-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;align-items:start}
-/* Process dashboard — ink register (dark "live dashboard"), deep float. Fill + crosshatch
-   now come from StyledContainer (.sc-bg-black / .sc-pat-mesh, which owns ::before); border +
-   float shadow kept local. The 2px mint top-bar moves to ::after so it doesn't collide with
-   the pattern's ::before. */
-.process-dash{position:sticky;top:120px;border:1px solid color-mix(in oklab,var(--color-accent) 16%,transparent);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-float-lg)}
-.process-dash::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);z-index:2}
-.process-dash > *{position:relative;z-index:1}
-/* text flips for the dark surface */
-.process-dash .pd-status{color:var(--color-accent)}
-.process-dash .pd-toggle{border-color:rgba(255,255,255,.16)}
-.process-dash .pd-toggle span{color:rgba(255,255,255,.5)}
-.process-dash .pd-row{border-bottom-color:rgba(255,255,255,.08)}
-.process-dash .pd-row-label{color:rgba(255,255,255,.64)}
-.process-dash .pd-row-icon{background:color-mix(in oklab,var(--color-accent) 16%,transparent)}
-.process-dash .pd-row-val.before{color:rgba(255,255,255,.42)}
-.process-dash .pd-row-val.after{color:var(--color-accent)}
-.process-dash .pd-footer{border-top-color:rgba(255,255,255,.08)}
-.process-dash .pd-footer-num{color:var(--color-accent)}
-.process-dash .pd-footer-label{color:rgba(255,255,255,.42)}
-.process-dash .pd-progress-bar{background:rgba(255,255,255,.12)}
-.process-dash .pd-before-label{color:rgba(255,255,255,.42)}
-.process-dash .pd-after-label{color:var(--color-accent)}
-.pd-top{padding:32px 32px 0;display:flex;justify-content:space-between;align-items:center}
+.title-step{font-size:2.15rem;font-weight:600;margin-bottom:10px;letter-spacing:-.3px}
+.step-body p{color:var(--text2);font-size:15px;line-height:1.7;max-width:720px;font-weight:300}
+.process-wrapper{display:grid;grid-template-columns:6fr 4fr;gap:64px;margin-top:64px;align-items:start}
+/* Process dashboard — product-design-system surface (design/PRODUCT-DESIGN-SYSTEM.md):
+   flat white Fluent card, 1px stroke, sharp 0px corners, no shadow/gradient/glow, Segoe UI.
+   Base light .pd-* rules below carry the text/border colors; only the after-value + footer
+   number are pinned to --accent-ink here so they beat the home page's --accent-bright rule
+   (illegible on white). */
+.process-dash{position:sticky;top:120px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--product-radius);overflow:hidden;font-family:var(--product-font)}
+.process-dash .pd-row-val.after{color:var(--accent-ink)}
+.process-dash .pd-footer-num{color:var(--accent-ink)}
+.process-dash .stat-src{color:var(--text3)}
+.process-dash .stat-src:hover{color:var(--color-accent)}
+/* Gold = the money/success moment only — the "Revenue leaking -> CAPTURED" row. */
+.process-dash .pd-row--money .pd-row-icon{background:var(--product-gold-tint);color:var(--product-gold-ink)}
+.process-dash .pd-row--money .pd-row-val.after{color:var(--product-gold-ink)}
 .pd-status{display:flex;align-items:center;gap:8px;font-family:var(--body);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-ink)}
 .pd-status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
 .pd-toggle{display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .pd-toggle span{padding:6px 14px;font-size:11px;font-weight:500;cursor:pointer;transition:all .3s;color:var(--text3)}
 .pd-toggle span.active{background:var(--accent);color:var(--on-accent)}
-.pd-body{padding:24px 32px 32px}
+.pd-body{padding:32px}
 .pd-row{display:grid;grid-template-columns:minmax(0,1fr) 136px;column-gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
 .pd-row:last-child{border-bottom:none}
 .pd-row-label{font-size:13px;color:var(--text2);font-weight:400;display:flex;align-items:center;gap:8px}
@@ -275,9 +289,7 @@ section{padding:88px 56px;position:relative}
 .pd-row-value{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 22px;align-items:center;column-gap:3px}
 .pd-row-value .pd-row-val{justify-self:end;text-align:right}
 .pd-row-value .stat-src{justify-self:end}
-.process-dash .stat-src{color:var(--color-bg2)}
-.process-dash .stat-src:hover{color:var(--color-accent)}
-.pd-row-val{font-family:var(--display);font-size:22px;letter-spacing:1px;transition:all .6s}
+.pd-row-val{font-family:var(--product-font);font-weight:600;font-size:21px;letter-spacing:0;transition:all .6s}
 .pd-row-val.before{color:var(--text3)}
 .pd-row-val.after{color:var(--accent-ink)}
 .pd-row-change{font-family:var(--body);font-size:10px;padding:3px 8px;border-radius:var(--radius);letter-spacing:1px}
@@ -285,41 +297,59 @@ section{padding:88px 56px;position:relative}
 .pd-row-change.down{color:var(--accent-ink);background:color-mix(in oklab,var(--color-accent) 12%,transparent)}
 .pd-footer{padding:16px 32px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:24px}
 .pd-footer-stat{text-align:center}
-.pd-footer-num{font-family:var(--display);font-size:28px;color:var(--accent-ink);letter-spacing:1px}
+.pd-footer-num{font-family:var(--product-font);font-weight:600;font-size:26px;color:var(--accent-ink);letter-spacing:0}
 .pd-footer-label{font-size:10px;color:var(--text3);letter-spacing:.5px;margin-top:2px}
-.pe-home .pd-progress{flex:1;width:100%;max-width:none}
-.pd-progress-label{display:flex;justify-content:space-between;margin-bottom:6px}
-.pd-before-label,.pd-after-label{font-family:var(--body);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+/* Progress bar sits inset by the card's 32px gutter so the track and its labels
+   line up with the row content below (lands at ~90% of the modal width). */
+.pd-progress{width:100%;max-width:none;padding:0 32px;box-sizing:border-box}
+.pd-progress-label{display:flex;justify-content:space-between;padding:20px 0 8px}
+.pd-before-label,.pd-after-label{font-family:var(--product-font);font-size:9px;letter-spacing:2px;text-transform:uppercase}
 .pd-before-label{color:var(--text3)}
 .pd-after-label{color:var(--accent-ink);opacity:.3;transition:opacity .4s}
 .pd-after-label.lit{opacity:1}
-.pd-progress-bar{height:3px;border-radius:var(--radius);background:var(--border);overflow:hidden}
-.pd-progress-fill{height:100%;width:0%;border-radius:var(--radius);background:var(--grad);transition:width .15s}
+.pd-progress-bar{height:6px;border-radius:var(--product-radius);background:var(--border);overflow:hidden}
+.pd-progress-fill{height:100%;width:0%;border-radius:var(--product-radius);background:var(--color-accent);transition:width .15s}
 .pd-row-val{transition:all .4s}
 .pd-row-val.switching{transform:translateY(-2px);opacity:0}
-@media(max-width:960px){.process-wrapper{grid-template-columns:1fr}.process-dash{position:static;margin-top:48px}}
+/* Mobile: single column, show only the process list — the modal is hidden. */
+@media(max-width:960px){.process-wrapper{grid-template-columns:1fr}.process-dash{display:none}}
 @media(max-width:680px){.pd-row{grid-template-columns:minmax(0,1fr) 96px;column-gap:10px}.pd-row-value{grid-template-columns:minmax(0,1fr) 20px}}
 .ind-head{text-align:center;display:flex;flex-direction:column;align-items:center}
 .ind-head-title{font-size:clamp(28px,6vw,72px);white-space:nowrap}
 @media(max-width:480px){.ind-head-title{white-space:normal}}
-.ind-alt{display:flex;flex-direction:column;margin:48px auto 0;max-width:1120px}
-.ind-frow{width:100%;display:flex}
-/* Alternating rows get breathing room between them; reset below 760px where rows stack left. */
-.ind-frow + .ind-frow{margin-top:-36px}
-.ind-frow.rev{justify-content:flex-end}
-.ind-frow-text{display:flex;flex-direction:column;align-items:flex-start;width:min(560px,100%)}
-.ind-frow-title{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.8vw,56px);letter-spacing:1px;text-transform:uppercase;line-height:1.02;margin-bottom:18px;color:var(--text)}
-.ind-frow-sub{color:var(--text2);font-size:17px;line-height:1.5;font-weight:300;max-width:480px;margin-bottom:24px}
-.ind-frow-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+/* Industries — full-width row of four static, image-led cards. No parallax; reveal
+   uses the home .r/.rd* system. The whole card is clickable via the stretched
+   .ind-card-btn (::after covers the card), so there is one anchor per card. */
+.ind-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:52px 0 0;width:100%}
+.ind-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-float);transition:transform .5s var(--ease-quint,cubic-bezier(.22,1,.36,1)),border-color .5s var(--ease-quint,cubic-bezier(.22,1,.36,1)),box-shadow .5s var(--ease-quint,cubic-bezier(.22,1,.36,1))}
+.ind-card:hover{border-color:var(--border-a);transform:translateY(-5px);box-shadow:var(--shadow-float-lg)}
+.ind-card-media{aspect-ratio:16/10;width:100%;background:color-mix(in oklab,var(--color-accent) 6%,transparent);border-bottom:1px solid var(--border);overflow:hidden}
+.ind-card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ind-card-media-ph{display:block;width:100%;height:100%;background:repeating-linear-gradient(45deg,color-mix(in oklab,var(--color-text) 3%,transparent) 0,color-mix(in oklab,var(--color-text) 3%,transparent) 1px,transparent 1px,transparent 12px)}
+.ind-card-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:22px}
+.ind-card-title{font-size:18px;font-weight:600;letter-spacing:-.2px;line-height:1.2;margin-bottom:8px;color:var(--text)}
+.ind-card-sub{color:var(--text2);font-size:14px;line-height:1.55;font-weight:300;margin-bottom:16px}
+.ind-card-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+/* stretched link — whole card is clickable through this single anchor */
+.ind-card-btn{margin-top:auto}
+.ind-card-btn::after{content:'';position:absolute;inset:0;z-index:1}
 .ind-tool{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);font-size:12px;font-weight:500;color:var(--text)}
 .ind-tool-ico{width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius);display:grid;place-items:center;overflow:hidden;background:color-mix(in oklab,var(--color-accent) 10%,transparent)}
 .ind-tool-ico b{font-family:var(--body);font-weight:700;font-size:9px;letter-spacing:.2px;color:var(--accent-ink)}
 .ind-tool-ico img{max-width:80%;max-height:80%;object-fit:contain;display:block}
 .ind-tool-ico:has(img){background:#fff}
 .ind-tool-ico:has(img) b{display:none}
-.ind-row-btn{flex:0 0 auto;white-space:nowrap}
-@media(max-width:880px){.ind-frow + .ind-frow{margin-top:-24px}}
-@media(max-width:760px){.ind-frow,.ind-frow.rev{justify-content:flex-start}.ind-frow-text{max-width:100%}.ind-frow + .ind-frow{margin-top:48px}}
+/* tablet: 2-up */
+@media(max-width:1000px){.ind-cards{grid-template-columns:repeat(2,1fr)}}
+/* mobile: compact stacked single column, tighter so all four fit in ~1-2 screens */
+@media(max-width:640px){
+  .ind-cards{grid-template-columns:1fr;gap:14px;margin-top:40px}
+  .ind-card-media{aspect-ratio:16/6}
+  .ind-card-body{padding:16px}
+  .ind-card-title{font-size:16.5px;margin-bottom:6px}
+  .ind-card-sub{margin-bottom:12px}
+  .ind-card-tools{margin-bottom:14px}
+}
 .cta{padding:110px 56px;text-align:center;position:relative}
 /* Black floating panel — the FloatingLines field + all CTA copy now live inside
    it. surface--ink (containers.css) supplies the black bg + shadow; the panel
@@ -417,7 +447,6 @@ body.modal-open{overflow:hidden}
 .nav-burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);background:var(--accent)}
 .nav-burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
 .nav-burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);background:var(--accent)}
-.nav-links-cta-mobile{display:none}
 
 @media(max-width:960px){
   /* Mobile: hard-stop horizontal overflow. Sticky positioning is disabled at this breakpoint (.process-dash → position:static) so overflow-x:hidden is safe here. */
@@ -441,41 +470,13 @@ body.modal-open{overflow:hidden}
   /* Hide section numbers on mobile (they overlap content) */
   .sn{display:none}
 
-  /* Mobile nav: hamburger replaces nav-links visibility */
-  .nav-burger{display:block;order:3}
-  .nav-cta{padding:11px 16px;font-size:10px;letter-spacing:0.5px;order:2;min-height:38px;display:inline-flex;align-items:center}
+  /* Mobile nav is owned entirely by components/site/chrome.css now (solid-white
+     notch-safe bar + the fresh `.nav-mobile` accordion drawer), so it renders
+     identically on the home page and every sub-page. The old translucent
+     `.pe-home .nav-links` drawer that used to live here was removed. */
   .nav-logo{order:1}
   .nav-logo .nav-text{font-size:15px}
   .nav-slash i{height:12px}
-
-  /* Mobile drawer */
-  .nav-links{
-    display:flex;
-    position:fixed;top:64px;left:0;right:0;
-    flex-direction:column;
-    background:rgba(244,241,234,0.98);
-    backdrop-filter:blur(28px);
-    -webkit-backdrop-filter:blur(28px);
-    padding:24px 24px 32px;
-    gap:0;
-    margin:0;
-    border-bottom:1px solid var(--border);
-    box-shadow:0 24px 48px rgba(0,0,0,0.4);
-    transform:translateY(-110%);
-    opacity:0;
-    visibility:hidden;
-    transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s ease,visibility .4s;
-    max-height:calc(100vh - 64px);
-    overflow-y:auto;
-    list-style:none;
-  }
-  .nav-links.open{transform:translateY(0);opacity:1;visibility:visible}
-  .nav-links li{list-style:none;padding:0}
-  .nav-links a{display:block;padding:18px 0;font-size:18px;color:var(--text);font-weight:500;letter-spacing:0;border-bottom:1px solid var(--border);transition:color .25s,padding-left .25s}
-  .nav-links a:active,.nav-links a:focus{color:var(--accent-ink);padding-left:6px}
-  .nav-links li:last-child a,.nav-links-cta-mobile a{border-bottom:none !important}
-  .nav-links-cta-mobile{display:block;margin-top:8px}
-  .nav-links-cta-mobile a{padding:14px 20px !important;font-size:13px !important;text-align:center;justify-content:center;color:var(--on-accent) !important}
 
   /* Body scroll lock when menu open */
   body.menu-open{overflow:hidden}
@@ -493,6 +494,7 @@ body.modal-open{overflow:hidden}
   .svc-grid{grid-template-columns:1fr;gap:14px}
   .step{gap:24px}
   .steps-tl::before{left:27px}
+  .title-step{font-size:1.75rem}
 
   /* Section title sizing */
   .st{font-size:clamp(32px,7vw,52px) !important}
@@ -503,7 +505,7 @@ body.modal-open{overflow:hidden}
   .pd-row{padding:14px 16px}
   .pd-row-label{font-size:13px}
   .pd-row-val{font-size:14px}
-  .pe-home .pd-progress{width:100%;max-width:none}
+  .pd-progress{width:100%;max-width:none}
 
   /* Coverage map responsive — handled in .cm-section rules */
 

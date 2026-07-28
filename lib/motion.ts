@@ -25,6 +25,11 @@ export const t = {
 export const tReveal = (delay = 0): Transition => ({ duration: 1.1, delay, ease: EASE_QUINT })
 export const REVEAL_STAGGER = 0.13
 
+/* Product-UI motion (design/PRODUCT-DESIGN-SYSTEM.md §4) — fast and functional, the
+   opposite of the luxurious-glide house default above. Used only inside
+   .pe-product (dashboard/feed mockups) — never for marketing chrome. */
+export const tProduct = (delay = 0): Transition => ({ duration: 0.15, delay, ease: EASE_OUT })
+
 /* Standard enter animation (use with motion.div initial/animate) */
 export const fadeUp = {
   hidden:  { opacity: 0, y: 20 } as const,

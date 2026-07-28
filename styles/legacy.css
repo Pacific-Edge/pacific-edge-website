@@ -130,20 +130,22 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
    SOLUTION FEATURE ROWS (alternating)
    ============================================================ */
 
-/* Glass mock panels used inside feature visuals */
-.mock{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-mock);position:relative;overflow:hidden}
+/* Glass mock panels used inside feature visuals — product design language
+   (design/PRODUCT-DESIGN-SYSTEM.md): sharp corners, no shadow, Segoe UI chrome text. */
+.mock{background:var(--bg);border:1px solid var(--border);border-radius:var(--product-radius);padding:22px;position:relative;overflow:hidden}
 .mock-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.mock-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--glow)}
-.mock-title{font-family:var(--body);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2)}
-.mock-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);margin-bottom:10px}
+.mock-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.mock-title{font-family:var(--product-font);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2)}
+.mock-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:var(--product-radius);background:var(--bg2);margin-bottom:10px}
 .mock-row:last-child{margin-bottom:0}
 .mock-row-l{display:flex;align-items:center;gap:11px;min-width:0}
-.mock-avatar{width:34px;height:34px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--accent-ink);background:rgba(74,240,192,.10);border:1px solid var(--border-a);flex-shrink:0}
-.mock-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mock-sub{font-size:11px;color:var(--text3)}
-.mock-pill{font-family:var(--body);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:var(--radius);white-space:nowrap}
-.mock-pill.ok{color:var(--accent-ink);background:rgba(74,240,192,.10);border:1px solid var(--border-a)}
+.mock-avatar{width:34px;height:34px;border-radius:var(--product-radius);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--accent-ink);background:color-mix(in oklab,var(--accent) 10%,transparent);border:1px solid var(--border-a);flex-shrink:0}
+.mock-name{font-family:var(--product-font);font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-sub{font-family:var(--product-font);font-size:11px;color:var(--text3)}
+.mock-pill{font-family:var(--product-font);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:var(--product-radius);white-space:nowrap}
+.mock-pill.ok{color:var(--accent-ink);background:color-mix(in oklab,var(--accent) 10%,transparent);border:1px solid var(--border-a)}
 .mock-pill.warn{color:var(--text2);background:color-mix(in oklab,var(--text) 6%,transparent);border:1px solid var(--border)}
+.mock-pill.gold{color:var(--product-gold-ink);background:var(--product-gold-tint);border:1px solid color-mix(in oklab,var(--product-gold) 35%,transparent)}
 .mock-stars{display:flex;align-items:center;gap:2px;color:var(--text2);font-size:13px;letter-spacing:1px}
 /* Animated mock feed - rows populate one by one, like the phone demo */
 .mock[data-live] .mock-row,.mock[data-live] .mock-typing,.mock[data-live] .mock-reply{opacity:0;transform:translateY(12px) scale(.985);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
@@ -151,11 +153,11 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 /* Typing indicator overlays the first row instead of sitting in flow, so hiding it
    after its hold never changes the panel's height (it was causing a visible snap-shrink). */
 .mock[data-live] .mock-typing{position:absolute;top:0;left:0;right:0}
-.mock-typing{display:flex;align-items:center;gap:8px;padding:10px 15px;font-family:var(--body);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text3)}
+.mock-typing{display:flex;align-items:center;gap:8px;padding:10px 15px;font-family:var(--product-font);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text3)}
 .mock-typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:typedot 1.3s infinite}
 .mock-typing i:nth-of-type(2){animation-delay:.18s}.mock-typing i:nth-of-type(3){animation-delay:.36s}
-.mock-reply{font-size:13px;line-height:1.55;color:var(--text);background:rgba(74,240,192,.09);border:1px solid var(--border-a);border-radius:var(--radius);padding:12px 15px;margin-bottom:10px}
-.mock-reply b{display:block;font-family:var(--body);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-ink);margin-top:8px;font-weight:600}
+.mock-reply{font-family:var(--product-font);font-size:13px;line-height:1.55;color:var(--text);background:color-mix(in oklab,var(--accent) 9%,transparent);border:1px solid var(--border-a);border-radius:var(--product-radius);padding:12px 15px;margin-bottom:10px}
+.mock-reply b{display:block;font-family:var(--product-font);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-ink);margin-top:8px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.mock[data-live] .mock-row,.mock[data-live] .mock-typing,.mock[data-live] .mock-reply{opacity:1!important;transform:none!important}.mock-typing i{animation:none}}
 
 /* ============================================================
@@ -179,7 +181,7 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 .sig-list{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
 .sig-list li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--text2);font-weight:300}
 .sig-list svg{flex-shrink:0}
-.sig-panel{position:relative;border-radius:var(--radius);overflow:hidden;padding:24px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow-float-lg);min-height:330px;display:flex;flex-direction:column;gap:15px}
+.sig-panel{position:relative;border-radius:var(--product-radius);overflow:hidden;padding:24px;background:var(--bg);border:1px solid var(--border);min-height:330px;display:flex;flex-direction:column;gap:15px}
 .sig-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sig-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-ink)}
 .sig-live i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:sigBlink 1.6s infinite}
@@ -189,12 +191,12 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 @media(max-width:880px){.sig-grid{grid-template-columns:1fr;gap:38px}}
 
 /* Restaurants, tonight's covers board */
-.cov-bar{height:9px;border-radius:var(--radius);background:rgba(10,10,10,.08);overflow:hidden}
-.cov-bar i{display:block;height:100%;border-radius:var(--radius);background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.cov-bar{height:9px;border-radius:var(--product-radius);background:rgba(10,10,10,.08);overflow:hidden}
+.cov-bar i{display:block;height:100%;border-radius:var(--product-radius);background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .sig-visual.in .cov-bar i{animation:covBar 1.7s .3s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes covBar{to{transform:scaleX(.88)}}
 .cov-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.cov-tiles i{aspect-ratio:1;border-radius:var(--radius);background:rgba(10,10,10,.06);border:1px solid var(--border)}
+.cov-tiles i{aspect-ratio:1;border-radius:var(--product-radius);background:rgba(10,10,10,.06);border:1px solid var(--border)}
 .sig-visual.in .cov-tiles i{animation:covTile .45s both}
 .sig-visual.in .cov-tiles i:nth-child(1){animation-delay:.30s}
 .sig-visual.in .cov-tiles i:nth-child(2){animation-delay:.38s}
@@ -209,7 +211,7 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 .sig-visual.in .cov-tiles i:nth-child(11){animation-delay:1.10s}
 .cov-tiles i:nth-child(12){opacity:.5}
 @keyframes covTile{to{background:rgba(74,240,192,.85);border-color:transparent}}
-.cov-toast{display:flex;align-items:center;gap:11px;background:rgba(74,240,192,.10);border:1px solid var(--border-a);border-radius:var(--radius);padding:11px 14px}
+.cov-toast{display:flex;align-items:center;gap:11px;background:color-mix(in oklab,var(--accent) 10%,transparent);border:1px solid var(--border-a);border-radius:var(--product-radius);padding:11px 14px}
 .sig-visual.in .cov-toast{animation:covToast 4.5s 1.6s infinite}
 @keyframes covToast{0%{opacity:0;transform:translateY(10px)}9%,68%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(-6px)}}
 
@@ -233,17 +235,15 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 
 /* Trades, live dispatch radar */
 .disp-radar{position:relative;height:118px;display:flex;align-items:center;justify-content:center;margin:2px 0}
-.disp-radar .ring{position:absolute;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--accent);opacity:0}
-.sig-visual.in .disp-radar .ring{animation:dispPing 2.6s ease-out infinite}
-.sig-visual.in .disp-radar .ring:nth-child(2){animation-delay:.85s}
-.sig-visual.in .disp-radar .ring:nth-child(3){animation-delay:1.7s}
-@keyframes dispPing{0%{transform:scale(.5);opacity:.7}100%{transform:scale(2.7);opacity:0}}
+.disp-radar .ring{position:absolute;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--accent);opacity:.35}
+.disp-radar .ring:nth-child(2){width:74px;height:74px;opacity:.2}
+.disp-radar .ring:nth-child(3){width:96px;height:96px;opacity:.12}
 .disp-pin{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--color-on-accent);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 22px var(--glow)}
 .disp-eta{position:absolute;bottom:0;font-family:var(--body);font-size:10.5px;letter-spacing:.5px;color:var(--accent-ink)}
 .disp-jobs{display:flex;flex-direction:column;gap:8px}
-.disp-job{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(255,255,255,.5);font-size:12.5px;font-weight:500}
+.disp-job{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:var(--product-radius);border:1px solid var(--border);background:rgba(255,255,255,.5);font-size:12.5px;font-weight:500}
 .disp-job .pill{margin-left:auto;font-family:var(--body);font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-ink)}
-.disp-job .pill.new{color:var(--color-on-accent);background:var(--accent);border-radius:var(--radius);padding:3px 8px}
+.disp-job .pill.new{color:var(--color-on-accent);background:var(--accent);border-radius:var(--product-radius);padding:3px 8px}
 .sig-visual.in .disp-job{animation:dayIn .5s both}
 .sig-visual.in .disp-job:nth-child(1){animation-delay:.3s}
 .sig-visual.in .disp-job:nth-child(2){animation-delay:.5s}
@@ -273,7 +273,7 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 .rec-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:21px;letter-spacing:1px;color:var(--accent-bright)}
 .rec-cap{font-size:13px;color:var(--text2);line-height:1.55;font-weight:300}
 .rec-rows{display:flex;flex-direction:column;gap:8px}
-.rec-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(255,255,255,.5);font-size:12.5px;font-weight:500}
+.rec-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--product-radius);border:1px solid var(--border);background:rgba(255,255,255,.5);font-size:12.5px;font-weight:500}
 .rec-row .ck{color:var(--color-accent-bright);flex-shrink:0}
 .rec-row .pill{margin-left:auto;font-family:var(--body);font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-ink)}
 .sig-visual.in .rec-row{animation:dayIn .5s both}
@@ -282,7 +282,6 @@ footer{padding:56px 56px 36px;border-top:1px solid var(--border)}
 .sig-visual.in .rec-row:nth-child(3){animation-delay:.96s}
 
 @media(prefers-reduced-motion:reduce){
- .sig-visual.in .disp-radar .ring{animation:none;opacity:0}
  .sig-visual.in .disp-job,.sig-visual.in .rstk-banner,.sig-visual.in .rstk-row,.sig-visual.in .rec-row{animation:none;opacity:1;transform:none}
  .sig-visual.in .rec-prog{animation:none;stroke-dashoffset:53}
 }

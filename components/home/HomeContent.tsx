@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import {
   Phone, Star, Clock, DollarSign,
   MessageSquare, Zap,
@@ -36,12 +36,19 @@ const MARQUEE = [
   "Appointment Booking", "Social Media AI", "Lead Capture", "Workflow Optimization",
 ]
 
+// ── INDUSTRIES — the four cards in the home "Industries We Serve" section ──────────────
+// Everything below is editable in one place: `img` (card image path, blank = placeholder),
+// `name` (card title), `desc` (card subtitle), `more` (CTA label), `href` (where the card
+// links), and `tools` (integration badges). Drop card images in public/industries/ and set
+// each `img` to e.g. "/industries/dental.webp" (recommended ~16:10, object-fit: cover).
+// Source photos are downscaled to ~1200px WebP; originals live in design/industry-originals/.
 type IntgCard = { ini: string; name: string; img?: string }
-type IndustryDef = { href: string; name: string; desc: string; more: string; tools: IntgCard[] }
+type IndustryDef = { href: string; name: string; desc: string; more: string; img: string; tools: IntgCard[] }
 const INDUSTRIES: IndustryDef[] = [
   {
     href: "/dental", name: "Dental & Health Clinics",
     desc: "Never miss a new patient call.", more: "Explore dental AI",
+    img: "/industries/dental.webp",
     tools: [
       { ini: "Tk", name: "Tracker" }, { ini: "Dx", name: "Dentrix" }, { ini: "OD", name: "Open Dental" },
       { ini: "CD", name: "ClearDent" },
@@ -50,6 +57,7 @@ const INDUSTRIES: IndustryDef[] = [
   {
     href: "/restaurants", name: "Restaurants & Food Service",
     desc: "Fill more tables during your dinner rush.", more: "Explore restaurant AI",
+    img: "/industries/restaurant.webp",
     tools: [
       { ini: "OT", name: "OpenTable" }, { ini: "To", name: "Toast", img: "/logos/toast.png" },
       { ini: "Sq", name: "Square" }, { ini: "Cl", name: "Clover" },
@@ -58,6 +66,7 @@ const INDUSTRIES: IndustryDef[] = [
   {
     href: "/salons", name: "Salons, Spas & Wellness",
     desc: "Keep your chairs full.", more: "Explore salon & spa AI",
+    img: "/industries/salon.webp",
     tools: [
       { ini: "Ph", name: "Phorest" }, { ini: "Vg", name: "Vagaro" }, { ini: "Sq", name: "Square Appts" },
       { ini: "Bk", name: "Booksy" },
@@ -66,6 +75,7 @@ const INDUSTRIES: IndustryDef[] = [
   {
     href: "/trades", name: "Trades & Home Services",
     desc: "Win the job while you're still on site.", more: "Explore trades AI",
+    img: "/industries/trades.webp",
     tools: [
       { ini: "QB", name: "QuickBooks" }, { ini: "HS", name: "HomeStars" }, { ini: "Jb", name: "Jobber" },
       { ini: "ST", name: "ServiceTitan" },
@@ -73,25 +83,21 @@ const INDUSTRIES: IndustryDef[] = [
   },
 ]
 
-// Scroll-driven parallax rate per row (px of travel each side of rest).
-// All rows share one timeline — the section's scroll progress — and move
-// simultaneously; later rows travel further so the stack gently compresses
-// upward as it crosses the viewport. Alternating rows never overlap.
-const IND_PARALLAX_RATE = [25, 40, 55, 70]
-
-function IndustryRow({ ind, index, progress }: { ind: IndustryDef; index: number; progress: MotionValue<number> }) {
-  const prefersReduced = useReducedMotion()
-  const rate = IND_PARALLAX_RATE[index] ?? 20
-  // Linear with scroll (Lenis supplies the smoothing): +rate when the section
-  // enters at the bottom, -rate as it leaves at the top.
-  const y = useTransform(progress, (t) => (prefersReduced ? 0 : rate * (1 - 2 * t)))
-
+// Static industry card. The whole card is clickable via the stretched EmbedLink
+// (its ::after covers the card), so there's a single anchor per card — no nested
+// <a>. Reveal is the home .r/.rd* system (staggered fade-up), no parallax.
+function IndustryCard({ ind, index }: { ind: IndustryDef; index: number }) {
   return (
-    <div className={`ind-frow r${index % 2 === 1 ? " rev" : ""}`}>
-      <motion.div className="ind-frow-text" style={{ y }}>
-        <h3 className="ind-frow-title">{ind.name}</h3>
-        <p className="ind-frow-sub">{ind.desc}</p>
-        <div className="ind-frow-tools">
+    <div className={`ind-card r rd${index + 1}`}>
+      <div className="ind-card-media">
+        {ind.img
+          ? <img src={ind.img} alt={ind.name} loading="lazy" />
+          : <span className="ind-card-media-ph" aria-hidden="true" />}
+      </div>
+      <div className="ind-card-body">
+        <h3 className="ind-card-title">{ind.name}</h3>
+        <p className="ind-card-sub">{ind.desc}</p>
+        <div className="ind-card-tools">
           {ind.tools.map((tool) => (
             <span className="ind-tool" key={tool.name}>
               <span className="ind-tool-ico">
@@ -102,8 +108,8 @@ function IndustryRow({ ind, index, progress }: { ind: IndustryDef; index: number
             </span>
           ))}
         </div>
-        <EmbedLink href={ind.href} className="ind-row-btn">{ind.more}</EmbedLink>
-      </motion.div>
+        <EmbedLink href={ind.href} className="ind-card-btn">{ind.more}</EmbedLink>
+      </div>
     </div>
   )
 }
@@ -129,10 +135,14 @@ export default function HomeContent() {
   const { open } = useContactModal()
   const reduce = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
+  // Hero entrance. Toggled on mount so the reveal is a JS-driven CSS *transition*
+  // (see .hero.in in home.css), not a fire-and-forget @keyframes animation — the
+  // latter gets suspended by iOS Safari (Low Power Mode / load throttling) and
+  // strands the hero at opacity:0. A transition's target is applied on class-add
+  // regardless, so the hero can never be left invisible.
+  const [heroIn, setHeroIn] = useState(false)
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const indAltRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: indProgress } = useScroll({ target: indAltRef, offset: ["start end", "end start"] })
   const processRef = useRef<HTMLElement>(null)
   const pdFillRef = useRef<HTMLDivElement>(null)
 
@@ -202,6 +212,13 @@ export default function HomeContent() {
     }
   }, [])
 
+  // Reveal the hero one frame after mount (next paint), so the opacity/transform
+  // transition actually runs instead of applying instantly.
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setHeroIn(true))
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   // Scroll-top toggle
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 600)
@@ -265,7 +282,7 @@ export default function HomeContent() {
       <canvas id="p" ref={canvasRef} />
 
       {/* HERO */}
-      <section className="hero">
+      <section className={`hero${heroIn ? " in" : ""}`}>
         <h1>
           The Unfair Edge
           <br />
@@ -388,9 +405,9 @@ export default function HomeContent() {
           <div className="sl">Industries</div>
           <h2 className="st ind-head-title">Industries We <span className="a">Serve.</span></h2>
         </div>
-        <div className="ind-alt" ref={indAltRef}>
+        <div className="ind-cards">
           {INDUSTRIES.map((ind, i) => (
-            <IndustryRow ind={ind} index={i} progress={indProgress} key={ind.href} />
+            <IndustryCard ind={ind} index={i} key={ind.href} />
           ))}
         </div>
         <p className="intg-note">Don&apos;t see your tools? <b>We build custom integrations</b> for whatever you already run.</p>
@@ -402,8 +419,8 @@ export default function HomeContent() {
       <section id="process" ref={processRef}>
         <span className="sn">04</span>
         <div className="r">
-          <div className="sl">How It Works</div>
-          <h2 className="st">Simple Process,<br /><span className="a">Powerful</span> Results</h2>
+          <div className="sl">Process</div>
+          <h2 className="st">How It <span className="a">Works</span></h2>
           <p className="sd">Here&apos;s how we take your business from first call to live automation.</p>
         </div>
         <div className="process-wrapper">
@@ -415,16 +432,14 @@ export default function HomeContent() {
               </div>
             ))}
           </div>
-          <StyledContainer background="black" pattern="mesh" className="process-dash r rd2">
-            <div className="pd-top">
-              <div className="pd-progress">
-                <div className="pd-progress-label"><span className="pd-before-label">Before</span><span className="pd-after-label">After</span></div>
-                <div className="pd-progress-bar"><div className="pd-progress-fill" ref={pdFillRef} style={{ width: "0%" }} /></div>
-              </div>
+          <div className="process-dash pe-product r rd2">
+            <div className="pd-progress">
+              <div className="pd-progress-label"><span className="pd-before-label">Before</span><span className="pd-after-label">After</span></div>
+              <div className="pd-progress-bar"><div className="pd-progress-fill" ref={pdFillRef} style={{ width: "0%" }} /></div>
             </div>
             <div className="pd-body" id="dashBody">
               {DASH_ROWS.map((row) => (
-                <div className="pd-row" key={row.label}>
+                <div className={`pd-row${row.label === "Revenue leaking" ? " pd-row--money" : ""}`} key={row.label}>
                   <div className="pd-row-label"><div className="pd-row-icon"><row.Icon size={15} strokeWidth={2} /></div>{row.label}</div>
                   <div className="pd-row-value">
                     <span className="pd-row-val before" data-before={row.before} data-after={row.after} data-current="before">{row.before}</span>
@@ -438,7 +453,7 @@ export default function HomeContent() {
               <div className="pd-footer-stat"><div className="pd-footer-num">24/7</div><div className="pd-footer-label">Always running</div></div>
               <div className="pd-footer-stat"><div className="pd-footer-num">W1</div><div className="pd-footer-label">First results</div></div>
             </div>
-          </StyledContainer>
+          </div>
         </div>
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 28, padding: "40px 56px 0" }}>
           <a href={CAL} target="_blank" rel="noopener" className="btn-mint">
@@ -455,7 +470,7 @@ export default function HomeContent() {
         <span className="sn">05</span>
         <div className="r" style={{ textAlign: "center" }}>
           <div className="sl" style={{ justifyContent: "center" }}>Why Us</div>
-          <h2 className="st">We&apos;re Business Owners, <span className="a">Building For Business Owners</span></h2>
+          <h2 className="st">Why <span className="a">Pacific Edge</span></h2>
           <p className="sd" style={{ maxWidth: 720, marginLeft: "auto", marginRight: "auto" }}>We built the automation we wished we had running our own businesses.</p>
         </div>
         <WhyUsSection />

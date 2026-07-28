@@ -71,57 +71,70 @@ nav.hide { transform: translateY(-100%); }
 .nav-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); background: var(--accent); }
 .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .nav-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); background: var(--accent); }
-.nav-links-cta-mobile { display: none; }
+/* ═══════════════════════════════════════════════════════════════════════
+   MOBILE NAV DRAWER  (fresh accordion, ≤960px only)
+   Rendered inside <nav id="siteNav"> by Nav.tsx; hidden on desktop. The bar
+   itself goes solid white + notch-safe below; this is the full-height panel
+   that drops from under it — solid white so no page content shows through,
+   collapsible category accordions, with the CTAs pinned at the base.
+   ═══════════════════════════════════════════════════════════════════════ */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 0; right: 0; bottom: 0;
+  flex-direction: column;
+  background: var(--bg);
+  z-index: 9990;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity .34s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility .34s;
+}
+.nav-mobile.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.nav-mobile-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 6px 20px 20px; }
+
+/* Category accordion — tap a header to expand its items (single-open). */
+.nav-m-cat { border-bottom: 1px solid var(--border); }
+.nav-m-cat-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 2px; background: transparent; border: none; cursor: pointer; font-family: var(--body); font-size: 19px; font-weight: 500; color: var(--text); letter-spacing: -.2px; text-align: left; -webkit-tap-highlight-color: transparent; }
+.nav-m-cat.open .nav-m-cat-head { color: var(--accent-ink); }
+.nav-m-chev { width: 18px; height: 18px; flex-shrink: 0; color: var(--text3); transition: transform .34s cubic-bezier(.22, 1, .36, 1); }
+.nav-m-cat.open .nav-m-chev { transform: rotate(180deg); color: var(--accent-ink); }
+.nav-m-panel { max-height: 0; overflow: hidden; transition: max-height .42s cubic-bezier(.22, 1, .36, 1); }
+.nav-m-cat.open .nav-m-panel { max-height: 520px; }
+.nav-m-panel-inner { padding: 0 2px 16px; display: flex; flex-direction: column; }
+.nav-m-item { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: var(--radius); text-decoration: none; transition: background .2s; }
+.nav-m-item:active { background: color-mix(in oklab, var(--color-accent) 8%, transparent); }
+.nav-m-item-name { font-size: 15px; font-weight: 500; color: var(--text); letter-spacing: -.1px; }
+.nav-m-item-desc { font-size: 12.5px; font-weight: 300; color: var(--text3); }
+.nav-m-item.is-soon { opacity: .5; pointer-events: none; }
+.nav-m-viewall { margin: 6px 12px 0; font-family: var(--body); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); text-decoration: none; }
+
+/* CTAs pinned at the bottom of the drawer. */
+.nav-mobile-cta { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--bg); }
+.nav-m-book { padding: 15px 20px !important; font-size: 13px !important; text-align: center; justify-content: center; color: var(--on-accent) !important; }
+.nav-m-login { text-align: center; padding: 13px 20px; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius); letter-spacing: .3px; }
+.nav-m-login:active { border-color: var(--border-a); color: var(--accent-ink); }
 
 @media (max-width: 960px) {
-  nav, nav.hide { padding: 0 18px; height: 64px; background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; transform: none !important; }
+  /* Bar: solid white, static, notch-safe. #siteNav (id) beats the home page's
+     translucent `.pe-home nav` rule so the bar is identical on every page. */
+  nav#siteNav, nav#siteNav.hide {
+    height: calc(64px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+    background: var(--bg);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    border-bottom: 1px solid var(--border);
+    transform: none !important;
+  }
   .nav-burger { display: block; order: 3; }
-  .nav-actions { order: 2; gap: 0; }
-  .nav-login { display: none; }
-  .nav-cta { display: none; }
+  #siteNav .nav-actions { display: none; }   /* desktop login + CTA → drawer */
+  #siteNav .nav-links { display: none !important; }   /* desktop mega-menu hidden */
   .nav-logo { order: 1; }
   .nav-logo .nav-text, .nav-logo { font-size: 15px; }
   .nav-slash i { height: 12px; }
 
-  /* Mobile drawer */
-  .nav-links {
-    display: flex;
-    position: fixed; top: 64px; left: 0; right: 0;
-    flex-direction: column;
-    background: var(--bg);
-    padding: 24px 24px 32px;
-    gap: 0; margin: 0;
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 24px 48px color-mix(in oklab, var(--color-text) 40%, transparent);
-    transform: translateY(-110%);
-    opacity: 0; visibility: hidden;
-    transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease, visibility .4s;
-    max-height: calc(100vh - 64px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    list-style: none;
-  }
-  .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
-  .nav-links li { list-style: none; padding: 0; }
-  .nav-links a { display: block; padding: 18px 0; font-size: 18px; color: var(--text); font-weight: 500; letter-spacing: 0; border-bottom: 1px solid var(--border); transition: color .25s, padding-left .25s; }
-  .nav-links a:active, .nav-links a:focus { color: var(--accent-ink); padding-left: 6px; }
-  .nav-links li:last-child a, .nav-links-cta-mobile a { border-bottom: none !important; }
-  .nav-links-cta-mobile { display: block; margin-top: 8px; }
-  .nav-links-cta-mobile a { padding: 14px 20px !important; font-size: 13px !important; text-align: center; justify-content: center; color: var(--on-accent) !important; }
-  .nav-links-cta-mobile-demo { margin-top: 0; margin-bottom: 20px; }
+  .nav-mobile { display: flex; }
   body.menu-open { overflow: hidden; }
-
-  /* Mega-dropdown → inline indented list inside the drawer */
-  .nav-dd-panel { position: static; transform: none !important; width: auto; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; box-shadow: none; border: none; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 2px 0 10px 14px; margin-top: 2px; }
-  .nav-dd-panel::before { display: none; }
-  .nav-dd::before { display: none; }
-  .nav-chev { display: none; }
-  .nav-links > li > a::after { display: none; }
-  .nav-dd-panel .nav-dd-item { opacity: 1; transform: none; padding: 12px 6px; border-bottom: 1px solid var(--border); }
-  .nav-dd-panel .nav-dd-item:last-of-type { border-bottom: none; }
-  .nav-dd-desc { display: none; }
-  .nav-dd-foot { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
