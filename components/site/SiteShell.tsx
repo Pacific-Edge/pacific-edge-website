@@ -12,6 +12,7 @@ import LegacyBehaviors from "./LegacyBehaviors"
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <div className="notch-fill" aria-hidden />
       <Nav />
       <main>{children}</main>
       <Footer />

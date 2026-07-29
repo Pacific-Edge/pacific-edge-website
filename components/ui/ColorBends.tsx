@@ -130,6 +130,15 @@ void main() {
 }
 `;
 
+function hexToVec3(hex: string): THREE.Vector3 {
+  const h = hex.replace('#', '').trim();
+  const v =
+    h.length === 3
+      ? [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)]
+      : [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  return new THREE.Vector3(v[0] / 255, v[1] / 255, v[2] / 255);
+}
+
 export default function ColorBends({
   className,
   style,
@@ -172,7 +181,17 @@ export default function ColorBends({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const geometry = new THREE.PlaneGeometry(2, 2);
-    const uColorsArray = Array.from({ length: MAX_COLORS }, () => new THREE.Vector3(0, 0, 0));
+    // Seed uColors/uColorCount from the initial `colors` prop right away (rather than
+    // defaulting to an empty/zero array and waiting for the sync effect below) — under
+    // prefers-reduced-motion, the very first frame is rendered synchronously further down
+    // in this same effect, before that later effect has ever run. Leaving uColorCount at 0
+    // for that frame hits the shader's "no colors" fallback branch, which derives R/G/B
+    // independently and renders a rainbow instead of the intended color ramp.
+    const initialColors = (colors || []).filter(Boolean).slice(0, MAX_COLORS).map(hexToVec3);
+    const uColorsArray = Array.from(
+      { length: MAX_COLORS },
+      (_, i) => initialColors[i] ?? new THREE.Vector3(0, 0, 0)
+    );
     const material = new THREE.ShaderMaterial({
       vertexShader: vert,
       fragmentShader: frag,
@@ -181,7 +200,7 @@ export default function ColorBends({
         uTime: { value: 0 },
         uSpeed: { value: speed },
         uRot: { value: new THREE.Vector2(1, 0) },
-        uColorCount: { value: 0 },
+        uColorCount: { value: initialColors.length },
         uColors: { value: uColorsArray },
         uTransparent: { value: transparent ? 1 : 0 },
         uScale: { value: scale },
@@ -325,16 +344,7 @@ export default function ColorBends({
     material.uniforms.uIntensity.value = intensity;
     material.uniforms.uBandWidth.value = bandWidth;
 
-    const toVec3 = (hex: string) => {
-      const h = hex.replace('#', '').trim();
-      const v =
-        h.length === 3
-          ? [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)]
-          : [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-      return new THREE.Vector3(v[0] / 255, v[1] / 255, v[2] / 255);
-    };
-
-    const arr = (colors || []).filter(Boolean).slice(0, MAX_COLORS).map(toVec3);
+    const arr = (colors || []).filter(Boolean).slice(0, MAX_COLORS).map(hexToVec3);
     for (let i = 0; i < MAX_COLORS; i++) {
       const vec = (material.uniforms.uColors.value as THREE.Vector3[])[i];
       if (i < arr.length) vec.copy(arr[i]);

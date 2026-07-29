@@ -9,6 +9,14 @@
 nav { transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
 nav.hide { transform: translateY(-100%); }
 
+/* Notch/Dynamic-Island filler — a standalone bar, independent of #siteNav's own
+   env(safe-area-inset-top) box model, so the status-bar strip is guaranteed opaque
+   even if the nav's own fixed box has a repaint/timing gap (observed on iOS Safari
+   when its collapsible toolbar auto-hides mid-scroll). No-op on devices without a
+   safe-area inset (height resolves to 0) and not width-gated, so it also covers
+   landscape/large-viewport notched devices that the nav's own ≤960px rule doesn't. */
+.notch-fill { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--bg); z-index: 9999; pointer-events: none; }
+
 /* Logo hover micro-interaction */
 .nav-slash i { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
 .nav-logo:hover .nav-slash i:nth-child(1) { transform: rotate(15deg) translateY(-2px); }
