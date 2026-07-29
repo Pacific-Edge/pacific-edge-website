@@ -301,20 +301,20 @@ export default function HomeContent() {
         <div className="hero-stats">
           <div className="hero-stat">
             <div className="hero-stat-val">
-              <HeroCountUp to={77} delay={1.0} duration={1.6} />%<a href="#sources" className="stat-src">[1]</a>
+              <HeroCountUp to={77} delay={0.45} duration={1.6} />%<a href="#sources" className="stat-src">[1]</a>
             </div>
             <div className="hero-stat-lbl">Less admin</div>
           </div>
           <div className="hero-stat">
             <div className="hero-stat-val">
-              <HeroRoll sequence={["1", "2", "3"]} axis="x" enterFrom={-1} startDelayMs={2000} stepMs={450} />X
+              <HeroRoll sequence={["1", "2", "3"]} axis="x" enterFrom={-1} startDelayMs={650} stepMs={450} />X
             </div>
             <div className="hero-stat-lbl">Faster response</div>
           </div>
           <div className="hero-stat">
             <div className="hero-stat-val">
-              <HeroRoll sequence={["19", "20", "21", "22", "23", "24"]} axis="y" enterFrom={-1} startDelayMs={1900} stepMs={190} />/
-              <HeroRoll sequence={SPIN_TO_7} axis="y" enterFrom={1} startDelayMs={1200} stepMs={110} />
+              <HeroRoll sequence={["19", "20", "21", "22", "23", "24"]} axis="y" enterFrom={-1} startDelayMs={600} stepMs={190} />/
+              <HeroRoll sequence={SPIN_TO_7} axis="y" enterFrom={1} startDelayMs={500} stepMs={110} />
             </div>
             <div className="hero-stat-lbl">Always on</div>
           </div>
